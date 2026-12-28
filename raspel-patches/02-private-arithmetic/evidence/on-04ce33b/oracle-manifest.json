@@ -1,0 +1,120 @@
+{
+ "what": "raspelc prove vs exhaustive enumeration, same seeds as ../oracle-manifest.json, after moving the branches onto upstream 04ce33b",
+ "harness": "raspel-patches/02-private-arithmetic/harness/arith_oracle.py",
+ "base": "04ce33b",
+ "z3": "5.5.0",
+ "date": "2026-12-21",
+ "runs": [
+  {
+   "log": "rb-shard-1000.log",
+   "mode": "i64",
+   "seeds": [
+    1000,
+    2499
+   ],
+   "branch": "pr/02-arithmetic",
+   "accept_and_oracle_ok": 371,
+   "reject_and_oracle_violation": 1038,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 91,
+   "errors_empty_domain": 89,
+   "errors_inconclusive_text": 2,
+   "sha256": "5a5242a1aa4228ed2d5103c74a828d94859adb52c8477fd859c7ee11f9f83147"
+  },
+  {
+   "log": "rb-shard-3000.log",
+   "mode": "i64",
+   "seeds": [
+    3000,
+    4499
+   ],
+   "branch": "pr/02-arithmetic",
+   "accept_and_oracle_ok": 368,
+   "reject_and_oracle_violation": 1053,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 79,
+   "errors_empty_domain": 78,
+   "errors_inconclusive_text": 1,
+   "sha256": "7e210862bbd90ac57f755c54e907564ee5e7ddcbe35bde8a9d01629726cf9ad6"
+  },
+  {
+   "log": "rb-shard-5000.log",
+   "mode": "i64",
+   "seeds": [
+    5000,
+    6499
+   ],
+   "branch": "pr/02-arithmetic",
+   "accept_and_oracle_ok": 359,
+   "reject_and_oracle_violation": 1044,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 97,
+   "errors_empty_domain": 97,
+   "errors_inconclusive_text": 0,
+   "sha256": "2bf2e6e99b34b1df0996e915f5c3bd2126b85f2f00d2c118229b8814ce9e3935"
+  },
+  {
+   "log": "rb-shard-math-1000.log",
+   "mode": "math-int",
+   "seeds": [
+    1000,
+    2499
+   ],
+   "branch": "pr/02-arithmetic",
+   "accept_and_oracle_ok": 371,
+   "reject_and_oracle_violation": 1038,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 91,
+   "errors_empty_domain": 89,
+   "errors_inconclusive_text": 2,
+   "sha256": "98e9c28dd24d78fabc79827cc4c90b24bc7d38dddef671e87120cf4be4e06106"
+  },
+  {
+   "log": "rb-final-i64-10000.log",
+   "mode": "i64",
+   "seeds": [
+    10000,
+    11999
+   ],
+   "branch": "pr/04-solver-free-checks",
+   "accept_and_oracle_ok": 498,
+   "reject_and_oracle_violation": 1397,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 105,
+   "errors_empty_domain": 104,
+   "errors_inconclusive_text": 1,
+   "sha256": "36921761e12537bf012d59a345a8c9bcb6381bfed85fed1b42e9be371dec86a3"
+  },
+  {
+   "log": "rb-final-math-20000.log",
+   "mode": "math-int",
+   "seeds": [
+    20000,
+    20999
+   ],
+   "branch": "pr/04-solver-free-checks",
+   "accept_and_oracle_ok": 224,
+   "reject_and_oracle_violation": 717,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 59,
+   "errors_empty_domain": 58,
+   "errors_inconclusive_text": 1,
+   "sha256": "6454242424dbdfdd83c9dd06774396b419ac89453535c1c01213882a12b96d52"
+  }
+ ],
+ "totals": {
+  "accept_and_oracle_ok": 2191,
+  "reject_and_oracle_violation": 6287,
+  "accept_but_oracle_violation": 0,
+  "reject_but_oracle_ok": 0,
+  "errors": 522,
+  "cases": 9000
+ },
+ "note": "No wrong verdict. Every case without a verdict is an empty input domain or a fail-closed INCONCLUSIVE on a policy with a Text input."
+}

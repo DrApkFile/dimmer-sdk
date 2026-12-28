@@ -1,0 +1,12 @@
+input x0: Int;
+input x1: Int;
+input t0: Text;
+assume ((x0 >= 0) && (4 >= x0));
+assume ((x1 >= 0) && (4 >= x1));
+assume ((t0 == "a") || ((t0 == "b") || (t0 == "c")));
+observer o budget 1;
+observer p budget 0;
+coalition c o p budget 2;
+knows o t0;
+allow o x0;
+allow c (if ((x0 <= 1) || (x1 < 4)) { (if (x1 < 2) { t0 } else { t0 }) } else { (if (x0 < 2) { t0 } else { "a" }) });

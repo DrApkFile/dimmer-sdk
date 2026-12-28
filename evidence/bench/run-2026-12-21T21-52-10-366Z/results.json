@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "usersPerSeed": 1000,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rows": [
+    {
+      "key": "payroll/noneKnown/W1",
+      "users": 5000,
+      "pinned1Pct": 61.9,
+      "pinned10Pct": 61.9,
+      "meanExposed": 1.6868,
+      "allowedPct": 100,
+      "latencyMs": {
+        "p50": 0.000055000004067551345,
+        "p95": 0.0003269999288022518,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/noneKnown/W2",
+      "users": 5000,
+      "pinned1Pct": 22.9,
+      "pinned10Pct": 22.9,
+      "meanExposed": 0.3934,
+      "allowedPct": 61.2,
+      "latencyMs": {
+        "p50": 0.00009899999713525176,
+        "p95": 0.00043000000005122274,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/noneKnown/W3",
+      "users": 5000,
+      "pinned1Pct": 1.2,
+      "pinned10Pct": 1.2,
+      "meanExposed": 0.0132,
+      "allowedPct": 86.1,
+      "latencyMs": {
+        "p50": 1.8148659999715164,
+        "p95": 3.5184840000001714,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/noneKnown/W4",
+      "users": 5000,
+      "pinned1Pct": 0,
+      "pinned10Pct": 0,
+      "meanExposed": 0,
+      "allowedPct": 86.1,
+      "latencyMs": {
+        "p50": 1.186703999999736,
+        "p95": 7.858996999915689,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerTold/W1",
+      "users": 5000,
+      "pinned1Pct": 63.4,
+      "pinned10Pct": 63.4,
+      "meanExposed": 1.7704,
+      "allowedPct": 100,
+      "latencyMs": {
+        "p50": 0.00005500006955116987,
+        "p95": 0.0003339999821037054,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerTold/W2",
+      "users": 5000,
+      "pinned1Pct": 28.1,
+      "pinned10Pct": 28.1,
+      "meanExposed": 0.4762,
+      "allowedPct": 61.2,
+      "latencyMs": {
+        "p50": 0.00010000000474974513,
+        "p95": 0.0004259999841451645,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerTold/W3",
+      "users": 5000,
+      "pinned1Pct": 6,
+      "pinned10Pct": 6,
+      "meanExposed": 0.0718,
+      "allowedPct": 85.8,
+      "latencyMs": {
+        "p50": 1.9174359999597073,
+        "p95": 3.6711180000565946,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerTold/W4",
+      "users": 5000,
+      "pinned1Pct": 0,
+      "pinned10Pct": 0,
+      "meanExposed": 0,
+      "allowedPct": 85.5,
+      "latencyMs": {
+        "p50": 1.220248999990872,
+        "p95": 8.249116000020877,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerNotTold/W1",
+      "users": 5000,
+      "pinned1Pct": 63.4,
+      "pinned10Pct": 63.4,
+      "meanExposed": 1.7704,
+      "allowedPct": 100,
+      "latencyMs": {
+        "p50": 0.000055999960750341415,
+        "p95": 0.00031700008548796177,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerNotTold/W2",
+      "users": 5000,
+      "pinned1Pct": 28.1,
+      "pinned10Pct": 28.1,
+      "meanExposed": 0.4762,
+      "allowedPct": 61.2,
+      "latencyMs": {
+        "p50": 0.00009999994654208422,
+        "p95": 0.0003920000162906945,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerNotTold/W3",
+      "users": 5000,
+      "pinned1Pct": 6,
+      "pinned10Pct": 6,
+      "meanExposed": 0.0718,
+      "allowedPct": 85.8,
+      "latencyMs": {
+        "p50": 1.9355609999911394,
+        "p95": 3.7261699999216944,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "payroll/oneKnownDimmerNotTold/W4",
+      "users": 5000,
+      "pinned1Pct": 14.7,
+      "pinned10Pct": 14.7,
+      "meanExposed": 0.1792,
+      "allowedPct": 86.1,
+      "latencyMs": {
+        "p50": 1.2258880000154022,
+        "p95": 8.205253000021912,
+        "n": 80000
+      },
+      "extra": {}
+    },
+    {
+      "key": "multiNote/W1",
+      "users": 636,
+      "pinned1Pct": 100,
+      "pinned10Pct": 100,
+      "meanExposed": 2.099056603773585,
+      "allowedPct": 100,
+      "latencyMs": {
+        "p50": 0,
+        "p95": 0,
+        "n": 636
+      },
+      "extra": {
+        "linkedToDeposit": 566,
+        "pinnedCal1": 636,
+        "pinnedCal10": 636,
+        "payable": 636,
+        "short": 4364
+      }
+    },
+    {
+      "key": "multiNote/W2",
+      "users": 149,
+      "pinned1Pct": 4,
+      "pinned10Pct": 59.7,
+      "meanExposed": 0,
+      "allowedPct": 23.4,
+      "latencyMs": {
+        "p50": 0,
+        "p95": 0,
+        "n": 636
+      },
+      "extra": {
+        "linkedToDeposit": 0,
+        "pinnedCal1": 20,
+        "pinnedCal10": 128,
+        "payable": 636,
+        "short": 4364
+      }
+    },
+    {
+      "key": "multiNote/W3",
+      "users": 0,
+      "pinned1Pct": null,
+      "pinned10Pct": null,
+      "meanExposed": null,
+      "allowedPct": 0,
+      "latencyMs": {
+        "p50": 0,
+        "p95": 0,
+        "n": 636
+      },
+      "extra": {
+        "linkedToDeposit": 0,
+        "pinnedCal1": 0,
+        "pinnedCal10": 0,
+        "payable": 636,
+        "short": 4364
+      }
+    },
+    {
+      "key": "multiNote/W4",
+      "users": 522,
+      "pinned1Pct": 0,
+      "pinned10Pct": 82.4,
+      "meanExposed": 0,
+      "allowedPct": 82.1,
+      "latencyMs": {
+        "p50": 0.16719899978488684,
+        "p95": 0.2930799999739975,
+        "n": 636
+      },
+      "extra": {
+        "linkedToDeposit": 0,
+        "pinnedCal1": 155,
+        "pinnedCal10": 504,
+        "payable": 636,
+        "short": 4364
+      }
+    },
+    {
+      "key": "agentCaps/W1",
+      "users": 5000,
+      "pinned1Pct": 100,
+      "pinned10Pct": 100,
+      "meanExposed": 0,
+      "allowedPct": 100,
+      "latencyMs": null,
+      "extra": {
+        "allowedCatalogue": 200000,
+        "attemptedCatalogue": 200000
+      }
+    },
+    {
+      "key": "agentCaps/W2",
+      "users": 5000,
+      "pinned1Pct": 90.8,
+      "pinned10Pct": 100,
+      "meanExposed": 0.999,
+      "allowedPct": 66.5,
+      "latencyMs": null,
+      "extra": {
+        "allowedCatalogue": 133649,
+        "attemptedCatalogue": 200000
+      }
+    },
+    {
+      "key": "agentCaps/W4",
+      "users": 5000,
+      "pinned1Pct": 0,
+      "pinned10Pct": 78.2,
+      "meanExposed": 29.9704,
+      "allowedPct": 42.6,
+      "latencyMs": {
+        "p50": 0.10959300003014505,
+        "p95": 0.26052499999059364,
+        "n": 450000
+      },
+      "extra": {
+        "allowedCatalogue": 160052,
+        "attemptedCatalogue": 200000
+      }
+    },
+    {
+      "key": "funds/W1",
+      "users": 5000,
+      "pinned1Pct": 100,
+      "pinned10Pct": 100,
+      "meanExposed": 0,
+      "allowedPct": 100,
+      "latencyMs": null,
+      "extra": {
+        "allowedTypical": 30000,
+        "attemptedTypical": 30000
+      }
+    },
+    {
+      "key": "funds/W2",
+      "users": 5000,
+      "pinned1Pct": 9.1,
+      "pinned10Pct": 84.2,
+      "meanExposed": 1038.2,
+      "allowedPct": 0,
+      "latencyMs": null,
+      "extra": {
+        "allowedTypical": 30000,
+        "attemptedTypical": 30000
+      }
+    },
+    {
+      "key": "funds/W4",
+      "users": 5000,
+      "pinned1Pct": 0,
+      "pinned10Pct": 11.4,
+      "meanExposed": 9764.5012,
+      "allowedPct": 11,
+      "latencyMs": {
+        "p50": 0.08489699999336153,
+        "p95": 0.23045499995350838,
+        "n": 305000
+      },
+      "extra": {
+        "allowedTypical": 14830,
+        "attemptedTypical": 30000
+      }
+    }
+  ]
+}

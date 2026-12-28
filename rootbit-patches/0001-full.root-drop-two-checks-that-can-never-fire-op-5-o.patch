@@ -1,0 +1,38 @@
+From f0cf8833e7f0c0da016de45eca483a13c29211cc Mon Sep 17 00:00:00 2001
+From: DrApkFile <179376022+DrApkFile@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 20:51:58 +0000
+Subject: [PATCH 1/2] full.root: drop two checks that can never fire (op 5, op
+ 7)
+
+---
+ compare/full.root | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/compare/full.root b/compare/full.root
+index 569ecf8..b05b0a9 100644
+--- a/compare/full.root
++++ b/compare/full.root
+@@ -133,8 +133,6 @@ require minted > 0
+ require minted >= f
+ let ca = muldiv_up(minted,c,e)
+ let cb = muldiv_up(minted,d,e)
+-require ca <= a
+-require cb <= b
+ out.p = minted
+ out.q = ca
+ out.r = cb
+@@ -159,11 +157,9 @@ budget = b
+ end
+ let cash = budget-budget/20
+ var base = cash*10000/10225
+-for j in 0..2
+ if base+(base*195+9999)/10000+(base*30+9999)/10000 > cash
+ base = base-1
+ end
+-done
+ let den = 30000000000+base
+ var bought = muldiv_strict(base,1073000000000000,den)
+ if bought > 793100000000000
+-- 
+2.43.0
+

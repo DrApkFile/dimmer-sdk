@@ -1,0 +1,1274 @@
+From f3ce13bc7136b5cde6894609e682a695cc64bd73 Mon Sep 17 00:00:00 2001
+From: DrApkFile <179376022+DrApkFile@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 01:32:10 +0000
+Subject: [PATCH 1/4] Decide floors over laminar sums of bounded Ints without a
+ solver
+
+A floor on a total and on one of its parts, such as a balance and a held
+payment, needs two inputs. The interval path takes one input and the
+quantified path stops at 64 values, so these were inconclusive even with
+Z3. Cut every summed set at its literals, propagate reachable ranges up
+and down the laminar tree inside each product of intervals, and count the
+union per view. Exhaustive enumeration agrees on 5,000 random policies.
+---
+ compiler/src/runtime/bounded.rs         |   1 +
+ compiler/src/runtime/bounded/laminar.rs | 668 ++++++++++++++++++++++++
+ compiler/src/symbolic.rs                |   8 +-
+ compiler/tests/laminar.rs               | 428 +++++++++++++++
+ docs/minimum-support.md                 |  10 +
+ examples/receipts/README.md             |  16 +
+ examples/receipts/apart.ras             |   3 +
+ examples/receipts/close.ras             |   3 +
+ examples/receipts/lender.rpl            |  10 +
+ examples/receipts/receipt.ras           |   3 +
+ 10 files changed, 1149 insertions(+), 1 deletion(-)
+ create mode 100644 compiler/src/runtime/bounded/laminar.rs
+ create mode 100644 compiler/tests/laminar.rs
+ create mode 100644 examples/receipts/README.md
+ create mode 100644 examples/receipts/apart.ras
+ create mode 100644 examples/receipts/close.ras
+ create mode 100644 examples/receipts/lender.rpl
+ create mode 100644 examples/receipts/receipt.ras
+
+diff --git a/compiler/src/runtime/bounded.rs b/compiler/src/runtime/bounded.rs
+index 1aebb9c..4da73ae 100644
+--- a/compiler/src/runtime/bounded.rs
++++ b/compiler/src/runtime/bounded.rs
+@@ -1,6 +1,7 @@
+ //! Finite-state sufficient statistic for deterministic releases and a
+ //! time-homogeneous, total, possibly nondeterministic transition relation.
+ mod domain;
++pub(crate) mod laminar;
+ mod mask;
+ mod snapshot;
+ pub(crate) mod thresholds;
+diff --git a/compiler/src/runtime/bounded/laminar.rs b/compiler/src/runtime/bounded/laminar.rs
+new file mode 100644
+index 0000000..f2f825b
+--- /dev/null
++++ b/compiler/src/runtime/bounded/laminar.rs
+@@ -0,0 +1,668 @@
++//! Fixed-history proofs over bounded mathematical Ints whose observations
++//! and floors are thresholds on sums of the inputs, where the summed sets
++//! are laminar: any two are disjoint or one contains the other. A balance
++//! made of a held payment and the rest is the smallest example.
++//!
++//! Every comparison is constant on a product of intervals, one interval of
++//! each summed set. Inside one such product the reachable values of any
++//! summed set form a contiguous range: children partition their parent, so
++//! propagate ranges up the tree and back down. Cells of equal transcript
++//! are unions of products, and a floor counts the union of their ranges.
++//! No solver, no sampling: an unsupported shape or too much work returns
++//! `None` so the other provers decide.
++use super::{Policy, Program, Result};
++use crate::Ty;
++use std::collections::BTreeMap;
++
++const MAX_INPUTS: usize = 64;
++// Products of intervals visited, times summed sets, for all scopes.
++const MAX_WORK: usize = 16_000_000;
++
++/// Coefficients over policy input positions, plus a constant.
++#[derive(Clone, Default)]
++struct Form {
++    constant: i128,
++    terms: BTreeMap<usize, i128>,
++}
++
++fn form(
++    graph: &Program,
++    policy: &Policy,
++    id: usize,
++    memo: &mut Vec<Option<Option<Form>>>,
++) -> Option<Form> {
++    if let Some(done) = &memo[id] {
++        return done.clone();
++    }
++    let v = &graph.code[id];
++    let result = (|| {
++        if v.ty != Ty::Int {
++            return None;
++        }
++        match (v.op.as_str(), v.args.as_slice()) {
++            (op, []) if op.starts_with("input ") => {
++                let position = policy.inputs.iter().position(|&r| r == id)?;
++                Some(Form {
++                    constant: 0,
++                    terms: BTreeMap::from([(position, 1)]),
++                })
++            }
++            (op, []) => Some(Form {
++                constant: op.strip_prefix("const ")?.parse().ok()?,
++                terms: BTreeMap::new(),
++            }),
++            (op @ ("+" | "-"), &[a, b]) => {
++                let mut sum = form(graph, policy, a, memo)?;
++                let rhs = form(graph, policy, b, memo)?;
++                let sign = if op == "+" { 1 } else { -1 };
++                sum.constant = sum.constant.checked_add(rhs.constant.checked_mul(sign)?)?;
++                for (k, c) in rhs.terms {
++                    let entry = sum.terms.entry(k).or_insert(0);
++                    *entry = entry.checked_add(c.checked_mul(sign)?)?;
++                }
++                sum.terms.retain(|_, c| *c != 0);
++                Some(sum)
++            }
++            ("*", &[a, b]) => {
++                let (x, y) = (form(graph, policy, a, memo)?, form(graph, policy, b, memo)?);
++                let (mut f, k) = if x.terms.is_empty() {
++                    (y, x.constant)
++                } else if y.terms.is_empty() {
++                    (x, y.constant)
++                } else {
++                    return None;
++                };
++                f.constant = f.constant.checked_mul(k)?;
++                for c in f.terms.values_mut() {
++                    *c = c.checked_mul(k)?;
++                }
++                f.terms.retain(|_, c| *c != 0);
++                Some(f)
++            }
++            _ => None,
++        }
++    })();
++    memo[id] = Some(result.clone());
++    result
++}
++
++/// `sum(set) in [lo, hi]`, either end open as i128::MIN / i128::MAX.
++#[derive(Clone, Copy, PartialEq, Eq, Debug)]
++struct Span(i128, i128);
++
++impl Span {
++    const ALL: Span = Span(i128::MIN, i128::MAX);
++    fn meet(self, other: Span) -> Span {
++        Span(self.0.max(other.0), self.1.min(other.1))
++    }
++    fn empty(self) -> bool {
++        self.0 > self.1
++    }
++}
++
++/// A comparison as a set of inputs and the values of their sum that make it true,
++/// possibly negated.
++struct Test {
++    set: Vec<usize>,
++    truth: Span,
++    negated: bool,
++}
++
++fn comparison(
++    graph: &Program,
++    policy: &Policy,
++    id: usize,
++    memo: &mut Vec<Option<Option<Form>>>,
++) -> Option<Test> {
++    let v = &graph.code[id];
++    if v.ty != Ty::Bool {
++        return None;
++    }
++    if v.op == "!" {
++        let mut t = comparison(graph, policy, *v.args.first()?, memo)?;
++        t.negated = !t.negated;
++        return Some(t);
++    }
++    let [a, b] = *v.args.as_slice() else {
++        return None;
++    };
++    if !matches!(v.op.as_str(), ">=" | ">" | "<=" | "<" | "==" | "!=") {
++        return None;
++    }
++    let (x, y) = (form(graph, policy, a, memo)?, form(graph, policy, b, memo)?);
++    // x - y op 0, written as sign * sum(set) op k.
++    let mut diff = x;
++    diff.constant = diff.constant.checked_sub(y.constant)?;
++    for (k, c) in y.terms {
++        let entry = diff.terms.entry(k).or_insert(0);
++        *entry = entry.checked_sub(c)?;
++    }
++    diff.terms.retain(|_, c| *c != 0);
++    let sign = *diff.terms.values().next()?;
++    if sign.abs() != 1 || diff.terms.values().any(|&c| c != sign) {
++        return None;
++    }
++    // sign * S + constant op 0  =>  S op' k
++    let k = diff.constant.checked_neg()?.checked_mul(sign)?;
++    let op = if sign == 1 {
++        v.op.as_str()
++    } else {
++        match v.op.as_str() {
++            ">=" => "<=",
++            ">" => "<",
++            "<=" => ">=",
++            "<" => ">",
++            other => other,
++        }
++    };
++    let (truth, negated) = match op {
++        ">=" => (Span(k, i128::MAX), false),
++        ">" => (Span(k.checked_add(1)?, i128::MAX), false),
++        "<=" => (Span(i128::MIN, k), false),
++        "<" => (Span(i128::MIN, k.checked_sub(1)?), false),
++        "==" => (Span(k, k), false),
++        "!=" => (Span(k, k), true),
++        _ => return None,
++    };
++    Some(Test {
++        set: diff.terms.keys().copied().collect(),
++        truth,
++        negated,
++    })
++}
++
++struct Tree {
++    sets: Vec<Vec<usize>>,
++    parent: Vec<Option<usize>>,
++    children: Vec<Vec<usize>>,
++    /// Sets in an order where every child comes before its parent.
++    upward: Vec<usize>,
++}
++
++impl Tree {
++    fn index(&self, set: &[usize]) -> usize {
++        self.sets
++            .iter()
++            .position(|s| s == set)
++            .expect("set in family")
++    }
++}
++
++fn laminar(inputs: usize, mut sets: Vec<Vec<usize>>) -> Option<Tree> {
++    for i in 0..inputs {
++        sets.push(vec![i]);
++    }
++    sets.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
++    sets.dedup();
++    let contains =
++        |big: &[usize], small: &[usize]| small.iter().all(|x| big.binary_search(x).is_ok());
++    for (i, a) in sets.iter().enumerate() {
++        for b in &sets[i + 1..] {
++            let overlap = a.iter().any(|x| b.binary_search(x).is_ok());
++            if overlap && !contains(b, a) {
++                return None;
++            }
++        }
++    }
++    // Sorted by size: the first strict superset after a set is its parent.
++    let n = sets.len();
++    let mut parent = vec![None; n];
++    let mut children = vec![Vec::new(); n];
++    for i in 0..n {
++        if let Some(p) =
++            (i + 1..n).find(|&j| sets[j].len() > sets[i].len() && contains(&sets[j], &sets[i]))
++        {
++            parent[i] = Some(p);
++            children[p].push(i);
++        }
++    }
++    Some(Tree {
++        sets,
++        parent,
++        children,
++        upward: (0..n).collect(),
++    })
++}
++
++/// Reachable sums of every set, given its own constraint: subtree only, then
++/// the whole forest. None if the product is empty.
++fn reach(tree: &Tree, own: &[Span]) -> Option<Vec<Span>> {
++    let n = tree.sets.len();
++    let mut up = vec![Span::ALL; n];
++    for &s in &tree.upward {
++        let mut span = own[s];
++        if !tree.children[s].is_empty() {
++            let (lo, hi) = tree.children[s]
++                .iter()
++                .fold((0i128, 0i128), |(lo, hi), &c| {
++                    (lo.saturating_add(up[c].0), hi.saturating_add(up[c].1))
++                });
++            span = span.meet(Span(lo, hi));
++        }
++        if span.empty() {
++            return None;
++        }
++        up[s] = span;
++    }
++    let mut down = up.clone();
++    for &s in tree.upward.iter().rev() {
++        let Some(p) = tree.parent[s] else { continue };
++        let (lo, hi) = tree.children[p]
++            .iter()
++            .filter(|&&c| c != s)
++            .fold((0i128, 0i128), |(lo, hi), &c| {
++                (lo.saturating_add(up[c].0), hi.saturating_add(up[c].1))
++            });
++        down[s] = up[s].meet(Span(
++            down[p].0.saturating_sub(hi),
++            down[p].1.saturating_sub(lo),
++        ));
++        if down[s].empty() {
++            return None;
++        }
++    }
++    Some(down)
++}
++
++struct Model {
++    tree: Tree,
++    base: Vec<Span>,
++    tests: Vec<(usize, Test)>,
++    // Per set: interval pieces on which every test of that set is constant.
++    pieces: Vec<Vec<Span>>,
++}
++
++fn build(graph: &Program, policy: &Policy) -> Result<Option<Model>> {
++    Ok(match shape(graph, policy) {
++        None => None,
++        Some(m) if reach(&m.tree, &m.base).is_none() => {
++            return Err("empty input domain: inconsistent assumptions".into())
++        }
++        Some(m) => Some(m),
++    })
++}
++
++fn shape(graph: &Program, policy: &Policy) -> Option<Model> {
++    let n = policy.inputs.len();
++    if n == 0 || n > MAX_INPUTS || policy.requires_grants() {
++        return None;
++    }
++    if policy.inputs.iter().any(|&r| graph.code[r].ty != Ty::Int) {
++        return None;
++    }
++    let mut memo = vec![None; graph.code.len()];
++    let mut constraints: Vec<(Vec<usize>, Span)> = Vec::new();
++    let mut pending = policy.assumptions.clone();
++    while let Some(id) = pending.pop() {
++        let v = &graph.code[id];
++        if v.op == "&&" {
++            pending.extend_from_slice(&v.args);
++            continue;
++        }
++        let t = comparison(graph, policy, id, &mut memo)?;
++        if t.negated {
++            return None;
++        }
++        constraints.push((t.set, t.truth));
++    }
++    let mut observed: Vec<Test> = Vec::new();
++    let mut targets: Vec<Vec<usize>> = Vec::new();
++    for s in &policy.scopes {
++        if !s.gates.is_empty() || !s.protected.is_empty() || s.target.is_some() {
++            return None;
++        }
++        for &r in s.known.iter().chain(&s.trace) {
++            observed.push(comparison(graph, policy, r, &mut memo)?);
++        }
++        for &r in &s.allowed {
++            match graph.code[r].ty {
++                Ty::Int => {
++                    let f = form(graph, policy, r, &mut memo)?;
++                    if f.terms.values().any(|&c| c != 1) {
++                        return None;
++                    }
++                    targets.push(f.terms.keys().copied().collect());
++                }
++                Ty::Bool => observed.push(comparison(graph, policy, r, &mut memo)?),
++                Ty::Text => return None,
++            }
++        }
++        for m in &s.minimums {
++            let f = form(graph, policy, m.target, &mut memo)?;
++            if f.terms.is_empty() || f.terms.values().any(|&c| c != 1) {
++                return None;
++            }
++            targets.push(f.terms.keys().copied().collect());
++        }
++    }
++    let family: Vec<Vec<usize>> = constraints
++        .iter()
++        .map(|(s, _)| s.clone())
++        .chain(observed.iter().map(|t| t.set.clone()))
++        .chain(targets)
++        .collect();
++    let tree = laminar(n, family)?;
++    let mut base = vec![Span::ALL; tree.sets.len()];
++    for (set, span) in &constraints {
++        let i = tree.index(set);
++        base[i] = base[i].meet(*span);
++    }
++    // Every input needs both bounds inside signed 64-bit literals.
++    for i in 0..n {
++        let b = base[tree.index(&[i])];
++        if b.0 < i128::from(i64::MIN) || b.1 > i128::from(i64::MAX) {
++            return None;
++        }
++    }
++    let up = reach(&tree, &base).unwrap_or_else(|| base.clone());
++    let tests: Vec<(usize, Test)> = observed
++        .into_iter()
++        .map(|t| (tree.index(&t.set), t))
++        .collect();
++    let mut pieces = Vec::with_capacity(tree.sets.len());
++    for (s, range) in up.iter().enumerate() {
++        let mut cuts: Vec<i128> = tests
++            .iter()
++            .filter(|(set, _)| *set == s)
++            .flat_map(|(_, t)| [t.truth.0, t.truth.1.saturating_add(1)])
++            .filter(|&c| c > range.0 && c <= range.1)
++            .collect();
++        cuts.sort_unstable();
++        cuts.dedup();
++        let mut list = Vec::with_capacity(cuts.len() + 1);
++        let mut lo = range.0;
++        for c in cuts {
++            list.push(Span(lo, c - 1));
++            lo = c;
++        }
++        list.push(Span(lo, range.1));
++        pieces.push(list);
++    }
++    Some(Model {
++        tree,
++        base,
++        tests,
++        pieces,
++    })
++}
++
++/// One cell's values of a target: the union of disjoint-or-overlapping ranges.
++fn count(mut spans: Vec<Span>) -> u128 {
++    spans.sort_unstable_by_key(|s| s.0);
++    let mut total = 0u128;
++    let mut end = i128::MIN;
++    for Span(lo, hi) in spans {
++        let lo = lo.max(end.saturating_add(1));
++        if lo <= hi {
++            total += (hi - lo) as u128 + 1;
++            end = hi;
++        }
++        end = end.max(hi);
++    }
++    total
++}
++
++type Key = Vec<bool>;
++
++/// Visit every nonempty product of pieces. `visit` gets the reachable spans.
++fn products(
++    model: &Model,
++    work: &mut usize,
++    mut visit: impl FnMut(&[usize], &[Span]),
++) -> Option<()> {
++    let tested: Vec<usize> = (0..model.tree.sets.len())
++        .filter(|&s| model.pieces[s].len() > 1)
++        .collect();
++    let mut choice = vec![0usize; model.tree.sets.len()];
++    let mut own = model.base.clone();
++    fn go(
++        model: &Model,
++        tested: &[usize],
++        depth: usize,
++        choice: &mut Vec<usize>,
++        own: &mut Vec<Span>,
++        work: &mut usize,
++        visit: &mut dyn FnMut(&[usize], &[Span]),
++    ) -> Option<()> {
++        *work = work.checked_sub(model.tree.sets.len())?;
++        // Prune with the constraints chosen so far.
++        let spans = reach(&model.tree, own);
++        let Some(spans) = spans else { return Some(()) };
++        if depth == tested.len() {
++            visit(choice, &spans);
++            return Some(());
++        }
++        let s = tested[depth];
++        let saved = own[s];
++        for (i, piece) in model.pieces[s].iter().enumerate() {
++            choice[s] = i;
++            own[s] = saved.meet(*piece);
++            if !own[s].empty() {
++                go(model, tested, depth + 1, choice, own, work, visit)?;
++            }
++        }
++        own[s] = saved;
++        choice[s] = 0;
++        Some(())
++    }
++    go(model, &tested, 0, &mut choice, &mut own, work, &mut visit)
++}
++
++fn answer(model: &Model, choice: &[usize], set: usize, t: &Test) -> bool {
++    let piece = model.pieces[set][choice[set]];
++    let inside = piece.0 >= t.truth.0 && piece.1 <= t.truth.1;
++    inside != t.negated
++}
++
++pub(crate) fn verify(
++    graph: &Program,
++    policy: &Policy,
++    emit: Option<&dyn Fn(String)>,
++) -> Result<Option<bool>> {
++    let Some(model) = build(graph, policy)? else {
++        return Ok(None);
++    };
++    let mut work = MAX_WORK;
++    let mut memo = vec![None; graph.code.len()];
++    for s in &policy.scopes {
++        let deny = |why: &str| {
++            if let Some(log) = emit {
++                log(format!("DENY {} | {why} | laminar sums, no solver", s.name));
++            }
++            Ok(Some(false))
++        };
++        // Resolve this scope's registers to tests and sets.
++        let mut resolve = |ids: &[usize]| -> Option<Vec<usize>> {
++            ids.iter()
++                .map(|&r| {
++                    let t = comparison(graph, policy, r, &mut memo)?;
++                    model.tests.iter().position(|(set, u)| {
++                        model.tree.sets[*set] == t.set
++                            && u.truth == t.truth
++                            && u.negated == t.negated
++                    })
++                })
++                .collect()
++        };
++        let Some(known) = resolve(&s.known) else {
++            return Ok(None);
++        };
++        let Some(trace) = resolve(&s.trace) else {
++            return Ok(None);
++        };
++        let bool_grants: Vec<usize> = s
++            .allowed
++            .iter()
++            .filter(|&&r| graph.code[r].ty == Ty::Bool)
++            .copied()
++            .collect();
++        let Some(grants) = resolve(&bool_grants) else {
++            return Ok(None);
++        };
++        let mut int_grants: Vec<usize> = Vec::new();
++        for &r in s.allowed.iter().filter(|&&r| graph.code[r].ty == Ty::Int) {
++            let Some(f) = form(graph, policy, r, &mut memo) else {
++                return Ok(None);
++            };
++            int_grants.push(
++                model
++                    .tree
++                    .index(&f.terms.keys().copied().collect::<Vec<_>>()),
++            );
++        }
++        // Authority: a released comparison is the same as a permitted one or a
++        // known one, or its set is a disjoint union of sets permitted exactly.
++        for &k in &trace {
++            let (set, _) = &model.tests[k];
++            if grants.contains(&k) || known.contains(&k) {
++                continue;
++            }
++            let members = &model.tree.sets[*set];
++            let mut covered: Vec<usize> = Vec::new();
++            for &g in &int_grants {
++                let gs = &model.tree.sets[g];
++                if gs.iter().all(|x| members.binary_search(x).is_ok())
++                    && !gs.iter().any(|x| covered.contains(x))
++                {
++                    covered.extend_from_slice(gs);
++                }
++            }
++            covered.sort_unstable();
++            if covered != *members {
++                // Not settled here; another prover may still authorize it.
++                return Ok(None);
++            }
++        }
++        let targets: Vec<(usize, u128, usize)> = {
++            let mut list = Vec::new();
++            for m in &s.minimums {
++                let Some(f) = form(graph, policy, m.target, &mut memo) else {
++                    return Ok(None);
++                };
++                list.push((
++                    model
++                        .tree
++                        .index(&f.terms.keys().copied().collect::<Vec<_>>()),
++                    u128::from(m.count),
++                    m.line,
++                ));
++            }
++            list
++        };
++        let mut cells: BTreeMap<(Key, Key), Vec<Vec<Span>>> = BTreeMap::new();
++        let done = products(&model, &mut work, |choice, spans| {
++            let key = |ids: &[usize]| -> Key {
++                ids.iter()
++                    .map(|&k| {
++                        let (set, t) = &model.tests[k];
++                        answer(&model, choice, *set, t)
++                    })
++                    .collect()
++            };
++            let entry = cells
++                .entry((key(&known), key(&trace)))
++                .or_insert_with(|| vec![Vec::new(); targets.len()]);
++            for (i, &(set, _, _)) in targets.iter().enumerate() {
++                entry[i].push(spans[set]);
++            }
++        });
++        if done.is_none() {
++            return Ok(None);
++        }
++        for spans in cells.values() {
++            for (i, &(_, need, line)) in targets.iter().enumerate() {
++                let support = count(spans[i].clone());
++                if support < need {
++                    return deny(&format!(
++                        "retain {need} values | support={support} (policy line {line})"
++                    ));
++                }
++            }
++        }
++        if !s.unlimited {
++            let mut widths: BTreeMap<&Key, usize> = BTreeMap::new();
++            for (base, _) in cells.keys() {
++                *widths.entry(base).or_default() += 1;
++            }
++            let cap = 1usize.checked_shl(s.budget).unwrap_or(usize::MAX);
++            if widths.values().any(|&w| w > cap) {
++                return deny(&format!("budget {} bits", s.budget));
++            }
++        }
++    }
++    if let Some(log) = emit {
++        log(format!(
++            "VERIFIED | {} inputs | mathematical integers | all declared scopes | laminar sums, no solver",
++            policy.inputs.len()
++        ));
++    }
++    Ok(Some(true))
++}
++
++/// Whether each scope's new observations split a cell of what it held before.
++pub(crate) fn refines(
++    graph: &Program,
++    policy: &Policy,
++    prior: &[usize],
++    verbose: bool,
++) -> Result<Option<bool>> {
++    let Some(model) = build(graph, policy)? else {
++        return Ok(None);
++    };
++    let mut work = MAX_WORK;
++    let mut memo = vec![None; graph.code.len()];
++    let mut changed = false;
++    for (s, &cut) in policy.scopes.iter().zip(prior) {
++        let (past, next) = s.trace.split_at(cut);
++        if next.is_empty() {
++            continue;
++        }
++        let mut resolve = |ids: &[usize]| -> Option<Vec<usize>> {
++            ids.iter()
++                .map(|&r| {
++                    let t = comparison(graph, policy, r, &mut memo)?;
++                    model.tests.iter().position(|(set, u)| {
++                        model.tree.sets[*set] == t.set
++                            && u.truth == t.truth
++                            && u.negated == t.negated
++                    })
++                })
++                .collect()
++        };
++        let Some(before) = resolve(&[s.known.as_slice(), past].concat()) else {
++            return Ok(None);
++        };
++        let Some(after) = resolve(next) else {
++            return Ok(None);
++        };
++        let mut seen: BTreeMap<Key, Key> = BTreeMap::new();
++        let mut adds = false;
++        let done = products(&model, &mut work, |choice, _| {
++            let key = |ids: &[usize]| -> Key {
++                ids.iter()
++                    .map(|&k| {
++                        let (set, t) = &model.tests[k];
++                        answer(&model, choice, *set, t)
++                    })
++                    .collect()
++            };
++            let (b, a) = (key(&before), key(&after));
++            match seen.get(&b) {
++                Some(old) if *old != a => adds = true,
++                Some(_) => {}
++                None => {
++                    seen.insert(b, a);
++                }
++            }
++        });
++        if done.is_none() {
++            return Ok(None);
++        }
++        if verbose {
++            let label = if adds { "REFINES" } else { "UNCHANGED" };
++            println!("{label} {} | laminar sums, no solver", s.name);
++        }
++        changed |= adds;
++    }
++    Ok(Some(changed))
++}
+diff --git a/compiler/src/symbolic.rs b/compiler/src/symbolic.rs
+index 902779a..9ec1ade 100644
+--- a/compiler/src/symbolic.rs
++++ b/compiler/src/symbolic.rs
+@@ -16,7 +16,7 @@ use super::{
+     policy::{Policy, Scope},
+     Program, Result, Ty,
+ };
+-use crate::runtime::bounded::thresholds;
++use crate::runtime::bounded::{laminar, thresholds};
+ use std::{
+     collections::HashSet,
+     env,
+@@ -873,6 +873,9 @@ pub(crate) fn verify_using(
+         if let Some(decision) = thresholds::verify(program, policy, output)? {
+             return Ok(decision);
+         }
++        if let Some(decision) = laminar::verify(program, policy, output)? {
++            return Ok(decision);
++        }
+     }
+     let problem = Problem {
+         program,
+@@ -1010,6 +1013,9 @@ pub fn refines_history(
+         if let Some(split) = thresholds::refines(program, policy, prior, verbose)? {
+             return Ok(split);
+         }
++        if let Some(split) = laminar::refines(program, policy, prior, verbose)? {
++            return Ok(split);
++        }
+     }
+     let checks = policy.scopes.iter().zip(prior).filter_map(|(s, &len)| {
+         let (history, next) = s.trace.split_at(len);
+diff --git a/compiler/tests/laminar.rs b/compiler/tests/laminar.rs
+new file mode 100644
+index 0000000..5610d11
+--- /dev/null
++++ b/compiler/tests/laminar.rs
+@@ -0,0 +1,428 @@
++//! Floors over laminar sums of bounded mathematical Ints, decided without a
++//! solver, checked against exhaustive enumeration and at the i64 edges.
++use raspel::api::{
++    Checker, Integers,
++    Verdict::{self, Denied, Verified},
++};
++use std::collections::{BTreeMap, BTreeSet};
++
++fn offline(_: &str) -> Result<String, String> {
++    Err("solver unavailable in this test".into())
++}
++
++fn decide(policy: &str, program: &str) -> Result<(Verdict, Vec<String>), String> {
++    let c = Checker::new(policy, Integers::Mathematical)?;
++    let report = c.explain(program, &offline)?;
++    Ok((report.verdict, report.lines))
++}
++
++fn laminar_line(lines: &[String]) -> bool {
++    lines.iter().any(|l| l.contains("laminar sums, no solver"))
++}
++
++const BALANCE: &str = "input rest: Int; input pay: Int;\n\
++assume rest >= 0 && rest <= 1000000000;\n\
++assume pay >= 0 && pay <= 1000000000;\n\
++assume rest + pay <= 1000000000;\n\
++observer lender budget unlimited;\n\
++allow lender rest; allow lender pay;\n";
++
++fn balance(floor_total: u64, floor_pay: u64) -> String {
++    format!("{BALANCE}retain lender {floor_total} values of rest + pay;\nretain lender {floor_pay} values of pay;\n")
++}
++
++fn reveal(lines: &[&str]) -> String {
++    let mut s = String::from("input rest: Int; input pay: Int;\n");
++    for l in lines {
++        s.push_str(&format!("reveal {l} to lender;\n"));
++    }
++    s
++}
++
++#[test]
++fn a_funds_refusal_after_a_receipt_pins_the_payment_and_is_denied() {
++    // A receipt "paid at least 30,000" and an answer to "balance at least
++    // 33,000" leave a payment still held in [30,000, 33,000): 3,000 values.
++    let p = balance(1_000, 5_000);
++    let (v, lines) = decide(&p, &reveal(&["pay >= 30000"])).unwrap();
++    assert_eq!(v, Verified);
++    assert!(laminar_line(&lines));
++    let (v, lines) = decide(&p, &reveal(&["pay >= 30000", "rest + pay >= 33000"])).unwrap();
++    assert_eq!(v, Denied, "{lines:?}");
++    assert!(
++        lines
++            .iter()
++            .any(|l| l.contains("retain 5000 values | support=3000 (policy line 8)")),
++        "{lines:?}"
++    );
++    // A wider gap keeps the payment's floor.
++    let (v, _) = decide(&p, &reveal(&["pay >= 30000", "rest + pay >= 35000"])).unwrap();
++    assert_eq!(v, Verified);
++    // The order of the two questions does not matter.
++    let (v, _) = decide(&p, &reveal(&["rest + pay >= 33000", "pay >= 30000"])).unwrap();
++    assert_eq!(v, Denied);
++}
++
++#[test]
++fn every_answer_is_counted_whichever_way_it_goes() {
++    // Descending "at least" questions on the total: each one splits a cell
++    // whether the answer is yes or no, so the fourth is denied.
++    let p = balance(5_000, 1);
++    let mut asked = vec![];
++    for (threshold, expect) in [
++        (60_000, Verified),
++        (55_000, Verified),
++        (50_000, Verified),
++        (47_000, Denied),
++    ] {
++        asked.push(format!("rest + pay >= {threshold}"));
++        let refs: Vec<&str> = asked.iter().map(String::as_str).collect();
++        assert_eq!(decide(&p, &reveal(&refs)).unwrap().0, expect, "{threshold}");
++    }
++}
++
++#[test]
++fn sessions_keep_the_accepted_history_after_a_denial() {
++    let c = Checker::new(&balance(5_000, 1), Integers::Mathematical).unwrap();
++    let mut s = c.session();
++    for t in [60_000, 55_000, 50_000] {
++        assert_eq!(
++            s.admit(&reveal(&[&format!("rest + pay >= {t}")]), &offline),
++            Ok(Verified)
++        );
++    }
++    assert_eq!(
++        s.admit(&reveal(&["rest + pay >= 47000"]), &offline),
++        Ok(Denied)
++    );
++    // The denial left 60/55/50 in place: 45,000 is far enough below.
++    assert_eq!(
++        s.admit(&reveal(&["rest + pay >= 45000"]), &offline),
++        Ok(Verified)
++    );
++    assert_eq!(
++        s.admit(&reveal(&["rest + pay >= 42000"]), &offline),
++        Ok(Denied)
++    );
++    // Repeating an earlier question adds nothing.
++    assert_eq!(
++        s.admit(&reveal(&["rest + pay >= 55000"]), &offline),
++        Ok(Verified)
++    );
++}
++
++#[test]
++fn signed_64_bit_edges_are_decided_exactly() {
++    let policy = "input a: Int; input b: Int;\n\
++        assume a >= -9223372036854775808 && a <= 9223372036854775807;\n\
++        assume b >= -9223372036854775808 && b <= 9223372036854775807;\n\
++        observer r budget unlimited;\nallow r a; allow r b;\n\
++        retain r 3 values of a + b;\nretain r 2 values of a;\n";
++    let program = |lines: &[&str]| {
++        let mut s = String::from("input a: Int; input b: Int;\n");
++        for l in lines {
++            s.push_str(&format!("reveal {l} to r;\n"));
++        }
++        s
++    };
++    let (v, lines) = decide(policy, &program(&["a >= 9223372036854775807"])).unwrap();
++    assert_eq!(v, Denied, "{lines:?}");
++    let (v, _) = decide(policy, &program(&["a >= 9223372036854775806"])).unwrap();
++    assert_eq!(v, Verified);
++    let (v, lines) = decide(policy, &program(&["a <= -9223372036854775807"])).unwrap();
++    assert_eq!(v, Verified, "{lines:?}");
++    let (v, _) = decide(policy, &program(&["a < -9223372036854775807"])).unwrap();
++    assert_eq!(v, Denied);
++    // The sum's lowest values: a = b = i64::MIN gives -2^64, a single value.
++    let (v, lines) = decide(
++        policy,
++        &program(&["a + b <= -9223372036854775808 - 9223372036854775807"]),
++    )
++    .unwrap();
++    assert_eq!(v, Denied, "{lines:?}");
++    assert!(laminar_line(&lines));
++}
++
++#[test]
++fn inconsistent_assumptions_are_an_error_not_a_proof() {
++    let policy = "input a: Int; input b: Int;\nassume a >= 0 && a <= 5;\nassume b >= 0 && b <= 5;\nassume a + b >= 11;\n\
++        observer r budget unlimited;\nallow r a; allow r b;\nretain r 1 values of a + b;\n";
++    let err = decide(
++        policy,
++        "input a: Int; input b: Int;\nreveal a + b >= 3 to r;\n",
++    )
++    .unwrap_err();
++    assert!(err.contains("empty input domain"), "{err}");
++}
++
++#[test]
++fn overlapping_sums_are_left_to_the_other_provers() {
++    // {a, b} and {b, c} overlap without nesting: not laminar.
++    let policy = "input a: Int; input b: Int; input c: Int;\n\
++        assume a >= 0 && a <= 9;\nassume b >= 0 && b <= 9;\nassume c >= 0 && c <= 9;\n\
++        observer r budget unlimited;\nallow r a; allow r b; allow r c;\nretain r 2 values of b;\n";
++    let program = "input a: Int; input b: Int; input c: Int;\nreveal a + b >= 5 to r;\nreveal b + c >= 5 to r;\n";
++    match decide(policy, program) {
++        Ok((v, lines)) => assert!(!laminar_line(&lines), "{v:?} {lines:?}"),
++        Err(e) => assert!(
++            e.contains("solver unavailable") || e.contains("INCONCLUSIVE"),
++            "{e}"
++        ),
++    }
++}
++
++#[test]
++fn signed_machine_checks_are_unchanged() {
++    // Only mathematical-integer analysis takes this path.
++    // Signed validation must be safe on every machine input, so an assumed
++    // sum is refused there; this path never turns that into a proof.
++    let c = Checker::new(&balance(1_000, 5_000), Integers::Machine).unwrap();
++    let r = c.check_machine(&reveal(&["pay >= 30000", "rest + pay >= 35000"]));
++    assert_ne!(r, Ok(Verified), "{r:?}");
++}
++
++// ---------- exhaustive comparison ----------
++
++struct Rng(u64);
++impl Rng {
++    fn next(&mut self) -> u64 {
++        self.0 ^= self.0 << 13;
++        self.0 ^= self.0 >> 7;
++        self.0 ^= self.0 << 17;
++        self.0
++    }
++    fn below(&mut self, n: u64) -> u64 {
++        self.next() % n
++    }
++    fn range(&mut self, lo: i64, hi: i64) -> i64 {
++        lo + self.below((hi - lo + 1) as u64) as i64
++    }
++}
++
++fn split(rng: &mut Rng, set: Vec<usize>, out: &mut Vec<Vec<usize>>) {
++    if set.len() > 1 {
++        out.push(set.clone());
++        let parts = 2 + rng.below(2.min(set.len() as u64 - 1)) as usize;
++        let mut groups = vec![Vec::new(); parts];
++        for (i, &x) in set.iter().enumerate() {
++            let g = if i < parts {
++                i
++            } else {
++                rng.below(parts as u64) as usize
++            };
++            groups[g].push(x);
++        }
++        for g in groups {
++            split(rng, g, out);
++        }
++    } else {
++        out.push(set);
++    }
++}
++
++fn name(i: usize) -> String {
++    format!("x{i}")
++}
++
++fn sum(set: &[usize]) -> String {
++    set.iter().map(|&i| name(i)).collect::<Vec<_>>().join(" + ")
++}
++
++#[derive(Clone)]
++struct Cmp {
++    set: Vec<usize>,
++    op: &'static str,
++    k: i64,
++    negate: bool,
++}
++
++impl Cmp {
++    fn text(&self) -> String {
++        let core = format!("{} {} {}", sum(&self.set), self.op, self.k);
++        if self.negate {
++            format!("!({core})")
++        } else {
++            core
++        }
++    }
++    fn holds(&self, x: &[i64]) -> bool {
++        let s: i64 = self.set.iter().map(|&i| x[i]).sum();
++        let r = match self.op {
++            ">=" => s >= self.k,
++            ">" => s > self.k,
++            "<=" => s <= self.k,
++            "<" => s < self.k,
++            "==" => s == self.k,
++            "!=" => s != self.k,
++            _ => unreachable!(),
++        };
++        r != self.negate
++    }
++}
++
++fn random_cmp(rng: &mut Rng, sets: &[Vec<usize>], bounds: &[(i64, i64)]) -> Cmp {
++    let set = sets[rng.below(sets.len() as u64) as usize].clone();
++    let lo: i64 = set.iter().map(|&i| bounds[i].0).sum();
++    let hi: i64 = set.iter().map(|&i| bounds[i].1).sum();
++    let ops = [">=", ">", "<=", "<", "==", "!="];
++    Cmp {
++        set,
++        op: ops[rng.below(6) as usize],
++        k: rng.range(lo - 1, hi + 1),
++        negate: rng.below(5) == 0,
++    }
++}
++
++type Cells = BTreeMap<(Vec<bool>, Vec<bool>), Vec<BTreeSet<i64>>>;
++
++#[test]
++fn matches_exhaustive_enumeration_on_random_laminar_policies() {
++    let mut rng = Rng(0x9e37_79b9_7f4a_7c15);
++    let (mut agreed, mut verified, mut denied, mut empty, mut by_sums) = (0, 0, 0, 0, 0);
++    for case in 0..5000 {
++        let n = 1 + rng.below(4) as usize;
++        let bounds: Vec<(i64, i64)> = (0..n)
++            .map(|_| {
++                let lo = rng.range(-4, 4);
++                (lo, lo + rng.range(0, 6))
++            })
++            .collect();
++        let mut sets = Vec::new();
++        split(&mut rng, (0..n).collect(), &mut sets);
++        // Sometimes drop the root so there are several independent trees.
++        if sets.len() > 1 && rng.below(3) == 0 {
++            sets.remove(0);
++        }
++        let assumptions: Vec<Cmp> = (0..rng.below(4).saturating_sub(2))
++            .map(|_| {
++                let mut c = random_cmp(&mut rng, &sets, &bounds);
++                c.negate = false;
++                if c.op == "!=" {
++                    c.op = ">=";
++                }
++                c
++            })
++            .collect();
++        let known: Vec<Cmp> = (0..rng.below(2))
++            .map(|_| random_cmp(&mut rng, &sets, &bounds))
++            .collect();
++        let trace: Vec<Cmp> = (0..1 + rng.below(4))
++            .map(|_| random_cmp(&mut rng, &sets, &bounds))
++            .collect();
++        let targets: Vec<(Vec<usize>, u64)> = (0..1 + rng.below(2))
++            .map(|_| {
++                (
++                    sets[rng.below(sets.len() as u64) as usize].clone(),
++                    1 + rng.below(5),
++                )
++            })
++            .collect();
++        let budget = if rng.below(4) == 0 {
++            Some(rng.below(3))
++        } else {
++            None
++        };
++
++        let mut policy = String::new();
++        for i in 0..n {
++            policy.push_str(&format!("input {}: Int;\n", name(i)));
++        }
++        for (i, &(lo, hi)) in bounds.iter().enumerate() {
++            policy.push_str(&format!(
++                "assume {} >= {lo} && {} <= {hi};\n",
++                name(i),
++                name(i)
++            ));
++        }
++        for a in &assumptions {
++            policy.push_str(&format!("assume {};\n", a.text()));
++        }
++        match budget {
++            Some(b) => policy.push_str(&format!("observer r budget {b};\n")),
++            None => policy.push_str("observer r budget unlimited;\n"),
++        }
++        for i in 0..n {
++            policy.push_str(&format!("allow r {};\n", name(i)));
++        }
++        for k in &known {
++            policy.push_str(&format!("knows r {};\n", k.text()));
++        }
++        for (set, count) in &targets {
++            policy.push_str(&format!("retain r {count} values of {};\n", sum(set)));
++        }
++        let mut program = String::new();
++        for i in 0..n {
++            program.push_str(&format!("input {}: Int;\n", name(i)));
++        }
++        for t in &trace {
++            program.push_str(&format!("reveal {} to r;\n", t.text()));
++        }
++
++        // Exhaustive: every legal tuple, its transcript, each target's values.
++        let mut cells: Cells = BTreeMap::new();
++        let mut x: Vec<i64> = bounds.iter().map(|b| b.0).collect();
++        let mut legal = false;
++        'outer: loop {
++            if assumptions.iter().all(|a| a.holds(&x)) {
++                legal = true;
++                let key = (
++                    known.iter().map(|k| k.holds(&x)).collect(),
++                    trace.iter().map(|t| t.holds(&x)).collect(),
++                );
++                let entry = cells
++                    .entry(key)
++                    .or_insert_with(|| vec![BTreeSet::new(); targets.len()]);
++                for (i, (set, _)) in targets.iter().enumerate() {
++                    entry[i].insert(set.iter().map(|&j| x[j]).sum());
++                }
++            }
++            for i in 0..n {
++                if x[i] < bounds[i].1 {
++                    x[i] += 1;
++                    continue 'outer;
++                }
++                x[i] = bounds[i].0;
++            }
++            break;
++        }
++        let result = decide(&policy, &program);
++        if !legal {
++            assert!(
++                result.as_ref().is_err_and(|e| e.contains("empty")),
++                "case {case}: {result:?}\n{policy}{program}"
++            );
++            empty += 1;
++            continue;
++        }
++        let floors = cells.values().all(|v| {
++            v.iter()
++                .zip(&targets)
++                .all(|(s, (_, c))| s.len() as u64 >= *c)
++        });
++        let width = budget.is_none_or(|b| {
++            let mut per: BTreeMap<&Vec<bool>, usize> = BTreeMap::new();
++            for (k, _) in cells.keys() {
++                *per.entry(k).or_default() += 1;
++            }
++            per.values().all(|&w| w <= 1usize << b)
++        });
++        let expect = if floors && width { Verified } else { Denied };
++        let (v, lines) = result.unwrap_or_else(|e| panic!("case {case}: {e}\n{policy}{program}"));
++        assert_eq!(v, expect, "case {case}: {lines:?}\n{policy}{program}");
++        assert!(
++            lines.iter().any(|l| l.contains("no solver")),
++            "case {case}: {lines:?}"
++        );
++        agreed += 1;
++        if laminar_line(&lines) {
++            by_sums += 1;
++        }
++        if v == Verified {
++            verified += 1;
++        } else {
++            denied += 1;
++        }
++    }
++    println!("laminar: {agreed} agreed ({verified} verified, {denied} denied, {by_sums} by this path), {empty} empty domains");
++    assert!(verified > 300 && denied > 300 && by_sums > 1000);
++}
+diff --git a/docs/minimum-support.md b/docs/minimum-support.md
+index a51152a..c58b2b8 100644
+--- a/docs/minimum-support.md
++++ b/docs/minimum-support.md
+@@ -62,6 +62,16 @@ The compiler can thus classify a whole gap from its endpoints. It skips illegal
+ 
+ Independent inputs can be factored out if neither assumptions nor observed columns couple them to the protected integer. The compiler proves the whole domain nonempty before using that factorization. It falls back when the product of the cut count and per-row work exceeds two million. It never estimates the minimum from random samples.
+ 
++### Sums of bounded parts
++
++A floor on a total and on one of its parts needs two inputs: `retain lender 1000 values of rest + pay;` with `rest` and `pay` each bounded. The interval path above needs one input, and the quantified path stops at 64. The [laminar checker](../compiler/src/runtime/bounded/laminar.rs) decides this shape over mathematical integers without a solver, for any count.
++
++It applies when every input is an `Int` with both bounds inside signed 64-bit literals, every assumption, prior fact, permission and observation is a comparison of a sum of inputs (each coefficient 1, or each -1) with a literal, possibly negated, and every floor targets such a sum. The summed sets must be *laminar*: any two are disjoint or one contains the other. A balance with some named parts, or parts of parts, qualifies. Two overlapping sums such as `a + b` and `b + c` do not, and go to the other paths.
++
++Children in the laminar tree partition their parent. Each comparison is constant on one interval of its own sum, so the checker cuts every sum at its literals and visits each product of intervals. Inside a product the reachable values of each sum are a contiguous range: propagate ranges from the parts up to each total, then back down, subtracting the siblings' ranges. A view is a union of products with the same answers, and the floor counts the union of their ranges. A product with an empty range is unreachable and skipped, which also proves the whole domain nonempty. Authority is accepted when an observation equals a permitted or known comparison, or its sum is exactly a disjoint union of permitted sums. Anything else is left to the other paths, as is work above 16 million set visits.
++
++Run `cargo test --manifest-path compiler/Cargo.toml --locked --test laminar` to compare against exhaustive enumeration on 5,000 random policies, the signed 64-bit edges and a session that keeps its history after a denial. The [receipt example](../examples/receipts) shows the motivating case.
++
+ ### General symbolic check
+ 
+ For $k\ge2$ a violation exists exactly when one reachable cell can be covered by at most $k-1$ target labels. Choose some legal representative $x$ and make its own target value the first label. The solver searches for
+diff --git a/examples/receipts/README.md b/examples/receipts/README.md
+new file mode 100644
+index 0000000..682a4a6
+--- /dev/null
++++ b/examples/receipts/README.md
+@@ -0,0 +1,16 @@
++# A receipt and a balance question
++
++A payee keeps a payment of `pay` in its own note, next to the rest of its balance. It shows a lender a receipt that the payment was **at least** 30,000. Later the lender asks whether the balance is at least 33,000. A no means the payment lies in [30,000, 33,000): 3,000 values. Either question alone leaves billions.
++
++```sh
++cargo build --manifest-path compiler/Cargo.toml --locked
++c=compiler/target/debug/raspelc
++p=examples/receipts
++ledger=$(mktemp -d)/session
++"$c" session init --math-int "$p/lender.rpl" "$ledger"
++"$c" session step "$ledger" "$p/receipt.ras"
++"$c" session step "$ledger" "$p/close.ras"   # DENY: support=3000 for pay
++"$c" session step "$ledger" "$p/apart.ras"   # accepted: 6,000 values remain
++```
++
++The second step is refused for every legal balance, whichever way the lender's question would be answered. No solver runs. See [minimum support over sums of parts](../../docs/minimum-support.md#sums-of-bounded-parts).
+diff --git a/examples/receipts/apart.ras b/examples/receipts/apart.ras
+new file mode 100644
+index 0000000..4d04a96
+--- /dev/null
++++ b/examples/receipts/apart.ras
+@@ -0,0 +1,3 @@
++input rest: Int;
++input pay: Int;
++reveal rest + pay >= 36000 to lender;
+diff --git a/examples/receipts/close.ras b/examples/receipts/close.ras
+new file mode 100644
+index 0000000..aaf439d
+--- /dev/null
++++ b/examples/receipts/close.ras
+@@ -0,0 +1,3 @@
++input rest: Int;
++input pay: Int;
++reveal rest + pay >= 33000 to lender;
+diff --git a/examples/receipts/lender.rpl b/examples/receipts/lender.rpl
+new file mode 100644
+index 0000000..a5e1e0a
+--- /dev/null
++++ b/examples/receipts/lender.rpl
+@@ -0,0 +1,10 @@
++input rest: Int;
++input pay: Int;
++assume rest >= 0 && rest <= 1000000000;
++assume pay >= 0 && pay <= 1000000000;
++assume rest + pay <= 1000000000;
++observer lender budget unlimited;
++allow lender rest;
++allow lender pay;
++retain lender 1000 values of rest + pay;
++retain lender 5000 values of pay;
+diff --git a/examples/receipts/receipt.ras b/examples/receipts/receipt.ras
+new file mode 100644
+index 0000000..ca43d9a
+--- /dev/null
++++ b/examples/receipts/receipt.ras
+@@ -0,0 +1,3 @@
++input rest: Int;
++input pay: Int;
++reveal pay >= 30000 to lender;
+-- 
+2.43.0
+

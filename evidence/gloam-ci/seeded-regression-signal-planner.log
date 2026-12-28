@@ -1,0 +1,10 @@
+Dimmer disclosure check (3.0 s, seed 1819238765)
+  payroll: 984 runs in 240 histories; Gloam as is exposes 298 salaries; with Dimmer 0 (732 runs still proven)
+  pay that changes and changes back: 1796 runs in 400 histories; Gloam as is exposes 400; Dimmer's old rule let 49 through; with Dimmer 0 (1437 runs still proven)
+  several balances: 293 multi-part payments; Gloam as is exposes 517 notes; with Dimmer 0 (242 paid)
+  Raspel vs exact oracle: 984/984 agree
+
+FAILED:
+  - The payroll proof now publishes employer.
+  - Dimmer's model of planMultiNotePayment no longer matches Gloam in 62 cases. Update dimmer-core.
+exit 1

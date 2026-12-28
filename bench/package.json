@@ -1,0 +1,12 @@
+{
+  "name": "dimmer-bench",
+  "private": true,
+  "type": "module",
+  "description": "Preregistered benchmarks B1-B3 and the W1-W4 comparison (PRD section 11).",
+  "scripts": {
+    "bench": "tsx why-raspel.mts"
+  },
+  "devDependencies": {
+    "tsx": "4.21.0"
+  }
+}

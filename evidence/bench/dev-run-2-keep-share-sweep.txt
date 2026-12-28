@@ -1,0 +1,14 @@
+Dev run 2 (21 Dec, before any published run): Dimmer's multi-note planner v2 keeps a share of every note as
+change. Sweep of that share, seed 1, 3000 users, config sha256 fbe5afaa... (373 payable payments).
+"naive": payee guesses note = part. "calibrated": payee knows the planner and guesses note = part / typical share paid.
+
+keep 1bps (v1 planner): paid 370/373 naive 1%=134 10%=324 calibrated 1%=80 10%=351 share=0.95
+keep 500bps:            paid 304/373 naive 1%=0   10%=241 calibrated 1%=95 10%=294 share=0.90
+keep 1000bps:           paid 249/373 naive 1%=0   10%=7   calibrated 1%=69 10%=239 share=0.86
+keep 2000bps:           paid 157/373 naive 1%=0   10%=0   calibrated 1%=38 10%=152 share=0.76
+keep 3000bps:           paid 84/373  naive 1%=0   10%=0   calibrated 1%=33 10%=84  share=0.67
+
+Finding: a payee who knows the planner can tell roughly (within 10%) what the notes held in nearly every payment
+of this corpus, whatever share is kept, because these payments (1.5x to 4x the largest note) use almost all of
+the notes they draw on. Keeping more only blocks more payments. What Dimmer removes is exact sizes and the link
+to a public deposit. Default chosen: 500 bps (no part within 5% of its note, 82% of payments still paid).

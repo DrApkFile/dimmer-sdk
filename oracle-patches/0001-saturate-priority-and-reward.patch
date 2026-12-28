@@ -1,0 +1,25 @@
+--- a/vectors/oracle.py	2026-12-21 20:27:22.001863170 +0000
++++ b/vectors/oracle.py	2026-12-21 20:52:08.140859797 +0000
+@@ -187,9 +187,8 @@
+     elif price_or_fee * 1_400_000 > U64:
+         priority = U64
+     else:
+-        # Mirror the source's machine-word addition, including at the
+-        # largest micro-lamport price that passes the product guard.
+-        priority = ((price_or_fee * limit + 999_999) & U64) // 1_000_000
++        # Solana's fee: ceil(price * limit / 10^6), with no wraparound.
++        priority = ceil_div(price_or_fee * limit, 1_000_000)
+     return limit, min(loaded, 2**26), priority, min(U64, priority + 5_000 * signatures)
+ 
+ 
+@@ -199,8 +198,8 @@
+     auth_cost = 720 * signers + 2_400 * ed + 6_690 * k1 + 4_800 * r1
+     pages = ceil_div(max(loaded, 1), 32_768)
+     cost = auth_cost + 300 * writes + min(data, 65_535) // 4 + units + 8 * pages
+-    # Leader.priority adds in UInt64 before applying the 40-bit cap.
+-    reward = (tip + 2_500 * (signers + ed + k1 + r1)) & U64
++    # The reward saturates; the 40-bit cap below bounds it in any case.
++    reward = tip + 2_500 * (signers + ed + k1 + r1)
+     score = min(reward, 2**40 - 1) * 1_000_000 // (cost + 1)
+     return cost, score
+ 

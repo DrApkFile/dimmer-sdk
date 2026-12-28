@@ -1,0 +1,5 @@
+input x0: Int;
+input x1: Int;
+input t0: Text;
+stop when !((x1 >= 4));
+reveal (if (x0 > x1) { "a" } else { t0 }) to p;

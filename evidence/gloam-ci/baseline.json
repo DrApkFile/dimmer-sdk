@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "seed": 1819238765,
+  "gloamCommit": "2d9a8ad9404cf768ebd67c996582e6fc46399ac7",
+  "dimmerCoreSha256": "1c83954e4264a6f0d3407fb17235eb4132f0135e94f24e786f55bca082e617bf",
+  "payroll": {
+    "scenarios": 240,
+    "runs": 984,
+    "salariesExposedUnderGloam": 298,
+    "salariesExposedWithDimmer": 0,
+    "runsProvenWithDimmer": 732,
+    "raspelMatchesOracle": {
+      "checked": 984,
+      "mismatches": []
+    },
+    "partsMatchGloam": {
+      "checked": 255,
+      "mismatches": []
+    }
+  },
+  "payrollPayChanges": {
+    "scenarios": 400,
+    "runs": 1796,
+    "salariesExposedUnderGloam": 400,
+    "salariesExposedWithDimmer": 0,
+    "runsProvenWithDimmer": 1437,
+    "salariesExposedWithOldRule": 49
+  },
+  "multiNote": {
+    "cases": 400,
+    "multiPart": 293,
+    "notesExposedUnderGloam": 517,
+    "notesExposedWithDimmer": 0,
+    "paidPrivatelyWithDimmer": 242,
+    "plannerMatchesGloam": {
+      "checked": 400,
+      "mismatches": []
+    }
+  },
+  "publicSignals": {
+    "payroll": [
+      "asset",
+      "total",
+      "count",
+      "paymentsHash",
+      "context"
+    ],
+    "funds": [
+      "root",
+      "asset",
+      "threshold",
+      "context",
+      "nullifier0",
+      "nullifier1",
+      "nullifier2",
+      "nullifier3"
+    ],
+    "receipt": [
+      "root",
+      "commitment",
+      "asset",
+      "minAmount",
+      "reveal",
+      "shownAmount",
+      "context"
+    ]
+  }
+}

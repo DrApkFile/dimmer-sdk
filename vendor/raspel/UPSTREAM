@@ -1,0 +1,4 @@
+upstream: https://github.com/gloamlabs/raspel (MIT, see LICENSE)
+branch: feat/laminar-sums
+commit: 49c65bc0e1fa95ca07efcd3c4462db98a10852dc
+base: 1ae454f8f9ca71aeb8678ae05f44584542013fdd

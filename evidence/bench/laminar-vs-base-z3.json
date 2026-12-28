@@ -1,0 +1,1617 @@
+{
+ "summary": {
+  "seed": 20261223,
+  "cases": 200,
+  "laminar_agrees": 200,
+  "laminar_median_s": 0.00223,
+  "deny": 157,
+  "base_decided": 194,
+  "base_agrees": 194,
+  "base_inconclusive": 6,
+  "base_median_s": 0.044819,
+  "base_total_s": 54.493,
+  "laminar_total_s": 0.457
+ },
+ "rows": [
+  {
+   "case": 0,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.007097,
+   "base": "DENY",
+   "base_s": 0.11554
+  },
+  {
+   "case": 1,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002245,
+   "base": "INCONCLUSIVE",
+   "base_s": 5.037087
+  },
+  {
+   "case": 2,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00246,
+   "base": "DENY",
+   "base_s": 0.041691
+  },
+  {
+   "case": 3,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002058,
+   "base": "DENY",
+   "base_s": 0.040781
+  },
+  {
+   "case": 4,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002568,
+   "base": "VERIFIED",
+   "base_s": 0.050702
+  },
+  {
+   "case": 5,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002903,
+   "base": "DENY",
+   "base_s": 0.046866
+  },
+  {
+   "case": 6,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002146,
+   "base": "DENY",
+   "base_s": 0.049735
+  },
+  {
+   "case": 7,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002321,
+   "base": "VERIFIED",
+   "base_s": 0.043492
+  },
+  {
+   "case": 8,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.0023,
+   "base": "DENY",
+   "base_s": 0.046088
+  },
+  {
+   "case": 9,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002565,
+   "base": "INCONCLUSIVE",
+   "base_s": 5.04005
+  },
+  {
+   "case": 10,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002349,
+   "base": "DENY",
+   "base_s": 0.056469
+  },
+  {
+   "case": 11,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002223,
+   "base": "DENY",
+   "base_s": 0.040583
+  },
+  {
+   "case": 12,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002025,
+   "base": "DENY",
+   "base_s": 0.058443
+  },
+  {
+   "case": 13,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002065,
+   "base": "DENY",
+   "base_s": 0.043537
+  },
+  {
+   "case": 14,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002189,
+   "base": "VERIFIED",
+   "base_s": 0.057465
+  },
+  {
+   "case": 15,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002303,
+   "base": "DENY",
+   "base_s": 0.043421
+  },
+  {
+   "case": 16,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002075,
+   "base": "DENY",
+   "base_s": 0.04107
+  },
+  {
+   "case": 17,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002193,
+   "base": "VERIFIED",
+   "base_s": 0.041131
+  },
+  {
+   "case": 18,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002436,
+   "base": "VERIFIED",
+   "base_s": 0.020031
+  },
+  {
+   "case": 19,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002147,
+   "base": "DENY",
+   "base_s": 0.088174
+  },
+  {
+   "case": 20,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002702,
+   "base": "DENY",
+   "base_s": 0.049485
+  },
+  {
+   "case": 21,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002393,
+   "base": "DENY",
+   "base_s": 0.034826
+  },
+  {
+   "case": 22,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002215,
+   "base": "DENY",
+   "base_s": 0.044929
+  },
+  {
+   "case": 23,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002376,
+   "base": "DENY",
+   "base_s": 0.038426
+  },
+  {
+   "case": 24,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.0025,
+   "base": "VERIFIED",
+   "base_s": 0.020092
+  },
+  {
+   "case": 25,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001945,
+   "base": "DENY",
+   "base_s": 0.03945
+  },
+  {
+   "case": 26,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002026,
+   "base": "DENY",
+   "base_s": 0.040886
+  },
+  {
+   "case": 27,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002054,
+   "base": "DENY",
+   "base_s": 0.040341
+  },
+  {
+   "case": 28,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002049,
+   "base": "DENY",
+   "base_s": 0.043421
+  },
+  {
+   "case": 29,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002438,
+   "base": "DENY",
+   "base_s": 0.049111
+  },
+  {
+   "case": 30,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002425,
+   "base": "INCONCLUSIVE",
+   "base_s": 6.764783
+  },
+  {
+   "case": 31,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00213,
+   "base": "DENY",
+   "base_s": 0.043039
+  },
+  {
+   "case": 32,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002493,
+   "base": "DENY",
+   "base_s": 0.049129
+  },
+  {
+   "case": 33,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00236,
+   "base": "DENY",
+   "base_s": 0.043328
+  },
+  {
+   "case": 34,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002406,
+   "base": "DENY",
+   "base_s": 0.049193
+  },
+  {
+   "case": 35,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001949,
+   "base": "DENY",
+   "base_s": 0.040102
+  },
+  {
+   "case": 36,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001896,
+   "base": "DENY",
+   "base_s": 3.891349
+  },
+  {
+   "case": 37,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002573,
+   "base": "VERIFIED",
+   "base_s": 0.055628
+  },
+  {
+   "case": 38,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002202,
+   "base": "DENY",
+   "base_s": 0.038642
+  },
+  {
+   "case": 39,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001745,
+   "base": "DENY",
+   "base_s": 0.048042
+  },
+  {
+   "case": 40,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002181,
+   "base": "DENY",
+   "base_s": 0.048771
+  },
+  {
+   "case": 41,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002647,
+   "base": "DENY",
+   "base_s": 0.035815
+  },
+  {
+   "case": 42,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002347,
+   "base": "DENY",
+   "base_s": 0.04377
+  },
+  {
+   "case": 43,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002306,
+   "base": "VERIFIED",
+   "base_s": 0.039979
+  },
+  {
+   "case": 44,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00218,
+   "base": "DENY",
+   "base_s": 0.039346
+  },
+  {
+   "case": 45,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002216,
+   "base": "DENY",
+   "base_s": 0.071052
+  },
+  {
+   "case": 46,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002429,
+   "base": "DENY",
+   "base_s": 0.044819
+  },
+  {
+   "case": 47,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002214,
+   "base": "VERIFIED",
+   "base_s": 0.020455
+  },
+  {
+   "case": 48,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001995,
+   "base": "DENY",
+   "base_s": 0.049733
+  },
+  {
+   "case": 49,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002261,
+   "base": "DENY",
+   "base_s": 0.03907
+  },
+  {
+   "case": 50,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001786,
+   "base": "DENY",
+   "base_s": 0.037681
+  },
+  {
+   "case": 51,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002132,
+   "base": "VERIFIED",
+   "base_s": 0.042455
+  },
+  {
+   "case": 52,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002351,
+   "base": "DENY",
+   "base_s": 0.0381
+  },
+  {
+   "case": 53,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002438,
+   "base": "DENY",
+   "base_s": 0.043389
+  },
+  {
+   "case": 54,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002191,
+   "base": "DENY",
+   "base_s": 0.045692
+  },
+  {
+   "case": 55,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002202,
+   "base": "VERIFIED",
+   "base_s": 0.05033
+  },
+  {
+   "case": 56,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002128,
+   "base": "DENY",
+   "base_s": 0.041954
+  },
+  {
+   "case": 57,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002059,
+   "base": "DENY",
+   "base_s": 0.0412
+  },
+  {
+   "case": 58,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002159,
+   "base": "DENY",
+   "base_s": 0.037035
+  },
+  {
+   "case": 59,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002006,
+   "base": "DENY",
+   "base_s": 0.046085
+  },
+  {
+   "case": 60,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002113,
+   "base": "DENY",
+   "base_s": 0.061438
+  },
+  {
+   "case": 61,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002501,
+   "base": "VERIFIED",
+   "base_s": 0.046942
+  },
+  {
+   "case": 62,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002117,
+   "base": "DENY",
+   "base_s": 0.035562
+  },
+  {
+   "case": 63,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002195,
+   "base": "DENY",
+   "base_s": 0.039234
+  },
+  {
+   "case": 64,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002145,
+   "base": "INCONCLUSIVE",
+   "base_s": 5.037292
+  },
+  {
+   "case": 65,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002376,
+   "base": "DENY",
+   "base_s": 0.041002
+  },
+  {
+   "case": 66,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001878,
+   "base": "DENY",
+   "base_s": 0.047373
+  },
+  {
+   "case": 67,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002016,
+   "base": "DENY",
+   "base_s": 0.038397
+  },
+  {
+   "case": 68,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001939,
+   "base": "DENY",
+   "base_s": 0.044134
+  },
+  {
+   "case": 69,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002487,
+   "base": "VERIFIED",
+   "base_s": 0.088153
+  },
+  {
+   "case": 70,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002038,
+   "base": "VERIFIED",
+   "base_s": 0.085148
+  },
+  {
+   "case": 71,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002447,
+   "base": "DENY",
+   "base_s": 0.051298
+  },
+  {
+   "case": 72,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00215,
+   "base": "DENY",
+   "base_s": 0.038769
+  },
+  {
+   "case": 73,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002156,
+   "base": "DENY",
+   "base_s": 0.044851
+  },
+  {
+   "case": 74,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002117,
+   "base": "VERIFIED",
+   "base_s": 0.045008
+  },
+  {
+   "case": 75,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002464,
+   "base": "DENY",
+   "base_s": 0.05196
+  },
+  {
+   "case": 76,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002155,
+   "base": "DENY",
+   "base_s": 0.042216
+  },
+  {
+   "case": 77,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00221,
+   "base": "DENY",
+   "base_s": 0.786859
+  },
+  {
+   "case": 78,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002369,
+   "base": "DENY",
+   "base_s": 0.058224
+  },
+  {
+   "case": 79,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002489,
+   "base": "DENY",
+   "base_s": 0.045119
+  },
+  {
+   "case": 80,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002245,
+   "base": "VERIFIED",
+   "base_s": 2.43314
+  },
+  {
+   "case": 81,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002353,
+   "base": "DENY",
+   "base_s": 0.041915
+  },
+  {
+   "case": 82,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.00194,
+   "base": "VERIFIED",
+   "base_s": 0.020847
+  },
+  {
+   "case": 83,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002025,
+   "base": "DENY",
+   "base_s": 0.040807
+  },
+  {
+   "case": 84,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002202,
+   "base": "DENY",
+   "base_s": 0.043275
+  },
+  {
+   "case": 85,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002377,
+   "base": "DENY",
+   "base_s": 0.045064
+  },
+  {
+   "case": 86,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002143,
+   "base": "VERIFIED",
+   "base_s": 0.041409
+  },
+  {
+   "case": 87,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002126,
+   "base": "VERIFIED",
+   "base_s": 0.066652
+  },
+  {
+   "case": 88,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002428,
+   "base": "DENY",
+   "base_s": 0.0546
+  },
+  {
+   "case": 89,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00223,
+   "base": "DENY",
+   "base_s": 0.048013
+  },
+  {
+   "case": 90,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002174,
+   "base": "DENY",
+   "base_s": 0.049686
+  },
+  {
+   "case": 91,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002294,
+   "base": "DENY",
+   "base_s": 0.045702
+  },
+  {
+   "case": 92,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002371,
+   "base": "DENY",
+   "base_s": 0.039916
+  },
+  {
+   "case": 93,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002016,
+   "base": "DENY",
+   "base_s": 0.041711
+  },
+  {
+   "case": 94,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.00258,
+   "base": "VERIFIED",
+   "base_s": 0.058544
+  },
+  {
+   "case": 95,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002208,
+   "base": "DENY",
+   "base_s": 0.042191
+  },
+  {
+   "case": 96,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001856,
+   "base": "DENY",
+   "base_s": 0.040954
+  },
+  {
+   "case": 97,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002081,
+   "base": "DENY",
+   "base_s": 0.040959
+  },
+  {
+   "case": 98,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002251,
+   "base": "DENY",
+   "base_s": 0.043768
+  },
+  {
+   "case": 99,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002192,
+   "base": "DENY",
+   "base_s": 0.224525
+  },
+  {
+   "case": 100,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002348,
+   "base": "VERIFIED",
+   "base_s": 0.025429
+  },
+  {
+   "case": 101,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002344,
+   "base": "DENY",
+   "base_s": 0.074788
+  },
+  {
+   "case": 102,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002255,
+   "base": "DENY",
+   "base_s": 0.041385
+  },
+  {
+   "case": 103,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002207,
+   "base": "DENY",
+   "base_s": 0.040731
+  },
+  {
+   "case": 104,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002494,
+   "base": "DENY",
+   "base_s": 0.048395
+  },
+  {
+   "case": 105,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002364,
+   "base": "DENY",
+   "base_s": 3.302713
+  },
+  {
+   "case": 106,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002445,
+   "base": "VERIFIED",
+   "base_s": 0.0198
+  },
+  {
+   "case": 107,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002037,
+   "base": "DENY",
+   "base_s": 0.03694
+  },
+  {
+   "case": 108,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002115,
+   "base": "DENY",
+   "base_s": 0.045067
+  },
+  {
+   "case": 109,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002488,
+   "base": "DENY",
+   "base_s": 0.039116
+  },
+  {
+   "case": 110,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002187,
+   "base": "DENY",
+   "base_s": 0.040542
+  },
+  {
+   "case": 111,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002167,
+   "base": "DENY",
+   "base_s": 0.049308
+  },
+  {
+   "case": 112,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002299,
+   "base": "VERIFIED",
+   "base_s": 0.020969
+  },
+  {
+   "case": 113,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.001761,
+   "base": "VERIFIED",
+   "base_s": 0.021972
+  },
+  {
+   "case": 114,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.00208,
+   "base": "VERIFIED",
+   "base_s": 0.040574
+  },
+  {
+   "case": 115,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002171,
+   "base": "VERIFIED",
+   "base_s": 0.132774
+  },
+  {
+   "case": 116,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002201,
+   "base": "DENY",
+   "base_s": 0.040813
+  },
+  {
+   "case": 117,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002111,
+   "base": "VERIFIED",
+   "base_s": 0.039992
+  },
+  {
+   "case": 118,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002174,
+   "base": "DENY",
+   "base_s": 0.043225
+  },
+  {
+   "case": 119,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002446,
+   "base": "DENY",
+   "base_s": 0.078394
+  },
+  {
+   "case": 120,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002092,
+   "base": "VERIFIED",
+   "base_s": 0.022756
+  },
+  {
+   "case": 121,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002455,
+   "base": "DENY",
+   "base_s": 0.05504
+  },
+  {
+   "case": 122,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002427,
+   "base": "DENY",
+   "base_s": 0.071405
+  },
+  {
+   "case": 123,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.003497,
+   "base": "DENY",
+   "base_s": 0.053881
+  },
+  {
+   "case": 124,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002401,
+   "base": "DENY",
+   "base_s": 0.042
+  },
+  {
+   "case": 125,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002196,
+   "base": "DENY",
+   "base_s": 0.134137
+  },
+  {
+   "case": 126,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002188,
+   "base": "DENY",
+   "base_s": 0.056651
+  },
+  {
+   "case": 127,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002118,
+   "base": "DENY",
+   "base_s": 0.046979
+  },
+  {
+   "case": 128,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002019,
+   "base": "DENY",
+   "base_s": 0.038764
+  },
+  {
+   "case": 129,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002207,
+   "base": "DENY",
+   "base_s": 0.045132
+  },
+  {
+   "case": 130,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002306,
+   "base": "DENY",
+   "base_s": 0.044137
+  },
+  {
+   "case": 131,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002225,
+   "base": "VERIFIED",
+   "base_s": 0.040359
+  },
+  {
+   "case": 132,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002159,
+   "base": "DENY",
+   "base_s": 0.046052
+  },
+  {
+   "case": 133,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002265,
+   "base": "DENY",
+   "base_s": 0.048981
+  },
+  {
+   "case": 134,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00212,
+   "base": "DENY",
+   "base_s": 0.04174
+  },
+  {
+   "case": 135,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002119,
+   "base": "VERIFIED",
+   "base_s": 0.021375
+  },
+  {
+   "case": 136,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002098,
+   "base": "DENY",
+   "base_s": 0.041536
+  },
+  {
+   "case": 137,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002449,
+   "base": "DENY",
+   "base_s": 0.055289
+  },
+  {
+   "case": 138,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002671,
+   "base": "DENY",
+   "base_s": 0.045553
+  },
+  {
+   "case": 139,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00203,
+   "base": "DENY",
+   "base_s": 0.043344
+  },
+  {
+   "case": 140,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00261,
+   "base": "DENY",
+   "base_s": 0.043221
+  },
+  {
+   "case": 141,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002315,
+   "base": "VERIFIED",
+   "base_s": 0.867003
+  },
+  {
+   "case": 142,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002352,
+   "base": "VERIFIED",
+   "base_s": 0.039116
+  },
+  {
+   "case": 143,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002498,
+   "base": "DENY",
+   "base_s": 0.040922
+  },
+  {
+   "case": 144,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002457,
+   "base": "DENY",
+   "base_s": 0.060005
+  },
+  {
+   "case": 145,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002341,
+   "base": "DENY",
+   "base_s": 0.046892
+  },
+  {
+   "case": 146,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002125,
+   "base": "DENY",
+   "base_s": 0.045625
+  },
+  {
+   "case": 147,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00314,
+   "base": "DENY",
+   "base_s": 0.039556
+  },
+  {
+   "case": 148,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002129,
+   "base": "VERIFIED",
+   "base_s": 0.036624
+  },
+  {
+   "case": 149,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002208,
+   "base": "DENY",
+   "base_s": 0.048332
+  },
+  {
+   "case": 150,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002457,
+   "base": "DENY",
+   "base_s": 0.05323
+  },
+  {
+   "case": 151,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002527,
+   "base": "DENY",
+   "base_s": 0.044499
+  },
+  {
+   "case": 152,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002278,
+   "base": "DENY",
+   "base_s": 0.05666
+  },
+  {
+   "case": 153,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.00211,
+   "base": "VERIFIED",
+   "base_s": 0.039054
+  },
+  {
+   "case": 154,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002203,
+   "base": "DENY",
+   "base_s": 0.042683
+  },
+  {
+   "case": 155,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002241,
+   "base": "DENY",
+   "base_s": 0.044393
+  },
+  {
+   "case": 156,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002246,
+   "base": "VERIFIED",
+   "base_s": 0.039143
+  },
+  {
+   "case": 157,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002088,
+   "base": "DENY",
+   "base_s": 0.042325
+  },
+  {
+   "case": 158,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002302,
+   "base": "DENY",
+   "base_s": 0.068288
+  },
+  {
+   "case": 159,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002278,
+   "base": "DENY",
+   "base_s": 0.048577
+  },
+  {
+   "case": 160,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002245,
+   "base": "DENY",
+   "base_s": 0.04399
+  },
+  {
+   "case": 161,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002424,
+   "base": "DENY",
+   "base_s": 0.158054
+  },
+  {
+   "case": 162,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002468,
+   "base": "DENY",
+   "base_s": 0.044854
+  },
+  {
+   "case": 163,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002134,
+   "base": "DENY",
+   "base_s": 0.073654
+  },
+  {
+   "case": 164,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002303,
+   "base": "DENY",
+   "base_s": 0.056932
+  },
+  {
+   "case": 165,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002195,
+   "base": "DENY",
+   "base_s": 0.054492
+  },
+  {
+   "case": 166,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.00206,
+   "base": "VERIFIED",
+   "base_s": 0.022261
+  },
+  {
+   "case": 167,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002212,
+   "base": "DENY",
+   "base_s": 0.038864
+  },
+  {
+   "case": 168,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.001991,
+   "base": "DENY",
+   "base_s": 0.050937
+  },
+  {
+   "case": 169,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002114,
+   "base": "DENY",
+   "base_s": 0.039986
+  },
+  {
+   "case": 170,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002023,
+   "base": "DENY",
+   "base_s": 0.038351
+  },
+  {
+   "case": 171,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00223,
+   "base": "DENY",
+   "base_s": 2.108017
+  },
+  {
+   "case": 172,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002393,
+   "base": "DENY",
+   "base_s": 0.046073
+  },
+  {
+   "case": 173,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002451,
+   "base": "DENY",
+   "base_s": 0.0576
+  },
+  {
+   "case": 174,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.00235,
+   "base": "INCONCLUSIVE",
+   "base_s": 5.040327
+  },
+  {
+   "case": 175,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002333,
+   "base": "DENY",
+   "base_s": 0.04706
+  },
+  {
+   "case": 176,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002357,
+   "base": "DENY",
+   "base_s": 0.06743
+  },
+  {
+   "case": 177,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002341,
+   "base": "DENY",
+   "base_s": 0.056463
+  },
+  {
+   "case": 178,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002271,
+   "base": "DENY",
+   "base_s": 0.04261
+  },
+  {
+   "case": 179,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002239,
+   "base": "DENY",
+   "base_s": 0.056414
+  },
+  {
+   "case": 180,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002414,
+   "base": "VERIFIED",
+   "base_s": 0.023444
+  },
+  {
+   "case": 181,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002573,
+   "base": "DENY",
+   "base_s": 0.039005
+  },
+  {
+   "case": 182,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.002088,
+   "base": "VERIFIED",
+   "base_s": 0.075939
+  },
+  {
+   "case": 183,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002704,
+   "base": "DENY",
+   "base_s": 0.059376
+  },
+  {
+   "case": 184,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002272,
+   "base": "DENY",
+   "base_s": 0.038567
+  },
+  {
+   "case": 185,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002053,
+   "base": "DENY",
+   "base_s": 0.041229
+  },
+  {
+   "case": 186,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002469,
+   "base": "DENY",
+   "base_s": 0.042971
+  },
+  {
+   "case": 187,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002186,
+   "base": "DENY",
+   "base_s": 0.081089
+  },
+  {
+   "case": 188,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002687,
+   "base": "DENY",
+   "base_s": 0.047537
+  },
+  {
+   "case": 189,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002122,
+   "base": "DENY",
+   "base_s": 0.041372
+  },
+  {
+   "case": 190,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002069,
+   "base": "DENY",
+   "base_s": 0.045081
+  },
+  {
+   "case": 191,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002127,
+   "base": "DENY",
+   "base_s": 0.04578
+  },
+  {
+   "case": 192,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.001854,
+   "base": "VERIFIED",
+   "base_s": 0.037839
+  },
+  {
+   "case": 193,
+   "truth": "VERIFIED",
+   "laminar": "VERIFIED",
+   "laminar_s": 0.00244,
+   "base": "INCONCLUSIVE",
+   "base_s": 5.043466
+  },
+  {
+   "case": 194,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002477,
+   "base": "DENY",
+   "base_s": 0.049717
+  },
+  {
+   "case": 195,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002349,
+   "base": "DENY",
+   "base_s": 0.03974
+  },
+  {
+   "case": 196,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002169,
+   "base": "DENY",
+   "base_s": 0.040878
+  },
+  {
+   "case": 197,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002466,
+   "base": "DENY",
+   "base_s": 0.0389
+  },
+  {
+   "case": 198,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002254,
+   "base": "DENY",
+   "base_s": 0.066652
+  },
+  {
+   "case": 199,
+   "truth": "DENY",
+   "laminar": "DENY",
+   "laminar_s": 0.002264,
+   "base": "DENY",
+   "base_s": 0.049898
+  }
+ ]
+}

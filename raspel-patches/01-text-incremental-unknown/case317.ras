@@ -1,0 +1,8 @@
+input b0: Bool;
+input x0: Int;
+input t0: Text;
+request (x0 <= x0) by p when (x0 <= x0);
+reveal !((if (x0 > 4) { (x0 > 0) } else { b0 })) to o;
+reveal !(((x0 < 1) || (if (x0 >= 3) { b0 } else { (x0 >= 0) }))) to o;
+reveal (2 < x0) to o;
+reveal ((x0 != x0) || (x0 == x0)) to p;

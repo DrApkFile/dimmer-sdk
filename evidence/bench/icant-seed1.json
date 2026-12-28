@@ -1,0 +1,85 @@
+{
+  "manifest": {
+    "script": "bench/icant.mts",
+    "commit": "b52e2060",
+    "asIs": "DrApkFile/dimmer b488b4d (main before this fix)",
+    "seed": 1,
+    "users": 1000,
+    "maxTokens": 1000000,
+    "floorBalance": 5000,
+    "floorPayment": 5000,
+    "synthetic": true,
+    "node": "v22.24.0",
+    "at": "2026-12-23T04:07:22.175Z"
+  },
+  "guards": {
+    "as-is": {
+      "paymentPinnedUnderFloor": "100.0%",
+      "balancePinnedUnderFloor": "45.9%",
+      "anyPinned": 1000,
+      "aimedAttackPaymentPinned": "100.0%",
+      "aimedAttackBalancePinned": "54.2%",
+      "attackQuestionsAnswered": "47.5%",
+      "honestQuestionsAnswered": "88.5%",
+      "msPerUser": 4.12
+    },
+    "plain": {
+      "paymentPinnedUnderFloor": "1.0%",
+      "balancePinnedUnderFloor": "1.0%",
+      "anyPinned": 10,
+      "aimedAttackPaymentPinned": "1.9%",
+      "aimedAttackBalancePinned": "1.9%",
+      "attackQuestionsAnswered": "15.1%",
+      "honestQuestionsAnswered": "69.1%",
+      "msPerUser": 0.16
+    },
+    "plain+sum": {
+      "paymentPinnedUnderFloor": "0.0%",
+      "balancePinnedUnderFloor": "0.0%",
+      "anyPinned": 0,
+      "aimedAttackPaymentPinned": "0.0%",
+      "aimedAttackBalancePinned": "0.0%",
+      "attackQuestionsAnswered": "14.8%",
+      "honestQuestionsAnswered": "60.3%",
+      "msPerUser": 0.21
+    },
+    "dimmer": {
+      "paymentPinnedUnderFloor": "0.0%",
+      "balancePinnedUnderFloor": "0.0%",
+      "anyPinned": 0,
+      "aimedAttackPaymentPinned": "0.0%",
+      "aimedAttackBalancePinned": "0.0%",
+      "attackQuestionsAnswered": "14.8%",
+      "honestQuestionsAnswered": "60.3%",
+      "msPerUser": 40.02
+    }
+  },
+  "dimmerCheckMs": {
+    "p50": 0.431,
+    "p95": 0.869,
+    "max": 11.52
+  },
+  "twoMinimumsInsideOneTokenAllowed": {
+    "as-is": true,
+    "dimmer": false
+  },
+  "twoPaymentsPairwiseAnsweredWhatExactRefuses": "37 of 3000",
+  "twoPaymentsHeld": {
+    "as-is": {
+      "pinnedUnderFloor": "100.0%",
+      "honestQuestionsAnswered": "99.6%"
+    },
+    "plain": {
+      "pinnedUnderFloor": "1.0%",
+      "honestQuestionsAnswered": "60.3%"
+    },
+    "plain+sum": {
+      "pinnedUnderFloor": "0.0%",
+      "honestQuestionsAnswered": "44.5%"
+    },
+    "dimmer": {
+      "pinnedUnderFloor": "0.0%",
+      "honestQuestionsAnswered": "43.2%"
+    }
+  }
+}

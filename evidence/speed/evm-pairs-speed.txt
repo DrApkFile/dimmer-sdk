@@ -1,0 +1,8 @@
+evm-results-speed accepted vs solidity   Raspel gas lower / equal / higher   140000 / 0 / 0
+evm-results-speed accepted vs vyper   Raspel gas lower / equal / higher   140000 / 0 / 0
+evm-results-speed rejected vs solidity   Raspel gas lower / equal / higher   140000 / 0 / 0
+evm-results-speed rejected vs vyper   Raspel gas lower / equal / higher   140000 / 0 / 0
+evm-second-speed accepted vs solidity   Raspel gas lower / equal / higher   140000 / 0 / 0
+evm-second-speed accepted vs vyper   Raspel gas lower / equal / higher   140000 / 0 / 0
+evm-second-speed rejected vs solidity   Raspel gas lower / equal / higher   140000 / 0 / 0
+evm-second-speed rejected vs vyper   Raspel gas lower / equal / higher   140000 / 0 / 0

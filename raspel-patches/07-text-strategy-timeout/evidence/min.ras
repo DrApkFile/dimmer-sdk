@@ -1,0 +1,5 @@
+input x0: Int;
+input t0: Text;
+request ("a" != t0) by o when (t0 != (if (x0 > 2) { "b" } else { t0 }));
+request x0 by o when (t0 != (if (x0 > 2) { "b" } else { t0 }));
+reveal (if (x0 < 3) { x0 } else { x0 }) to o;

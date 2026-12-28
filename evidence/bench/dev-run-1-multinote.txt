@@ -1,0 +1,10 @@
+Dev run 1 (21 Dec, before any published run), multi-note surface, seed 1, 1000 users, config sha256 fbe5afaa...
+Planner: Dimmer v1 (smallest note strictly larger than the amount, else largest notes with random change).
+payable 121 short 879
+W1 paid 121/121 pinned 1%: 121, 10%: 121, whole notes/user 2.17, linked to a public deposit 113
+W2 paid 27/121  pinned 1%: 2,   10%: 11,  whole notes/user 0.00, linked 0
+W3 paid 0/121   pinned 1%: 0,   10%: 0,   whole notes/user 0.00, linked 0
+W4 paid 119/121 pinned 1%: 46,  10%: 103, whole notes/user 0.00, linked 0
+Finding: Dimmer v1 hid every note exactly (and every deposit link), but left so little change that a payee guessing
+"the note is about the part" was within 1% for 46 of 119 payers and within 10% for 103. Planner changed in response;
+this run stays on record.

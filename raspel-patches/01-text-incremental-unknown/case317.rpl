@@ -1,0 +1,14 @@
+input b0: Bool;
+input x0: Int;
+input t0: Text;
+assume ((x0 >= 0) && (3 >= x0));
+assume ((t0 == "a") || ((t0 == "b") || (t0 == "c")));
+assume ((if b0 { x0 } else { 0 }) <= (if (x0 > 1) { x0 } else { x0 }));
+observer o budget 0;
+observer p budget 1;
+allow o ((x0 < 1) || (if (x0 >= 3) { b0 } else { (x0 >= 0) }));
+allow o ("c" == (if (x0 <= 4) { t0 } else { t0 }));
+allow o ((if (x0 > 2) { "b" } else { t0 }) == (if (x0 <= 0) { "a" } else { t0 }));
+allow p (if (b0 && (x0 >= 4)) { b0 } else { (b0 || b0) });
+allow p (x0 <= x0);
+retain p 1 values of x0;

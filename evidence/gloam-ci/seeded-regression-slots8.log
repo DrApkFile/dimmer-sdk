@@ -1,0 +1,13 @@
+Dimmer disclosure check (3.7 s, seed 1819238765)
+  payroll: 984 runs in 240 histories; Gloam as is exposes 683 salaries; with Dimmer 167 (732 runs still proven)
+  pay that changes and changes back: 1796 runs in 400 histories; Gloam as is exposes 502; Dimmer's old rule let 125 through; with Dimmer 78 (1437 runs still proven)
+  several balances: 293 multi-part payments; Gloam as is exposes 517 notes; with Dimmer 0 (242 paid)
+  Raspel vs exact oracle: 618/984 agree
+
+FAILED:
+  - Salaries an accountant can work out (Gloam as is): 298 → 683. Someone now learns more than before.
+  - With Dimmer, 167 salaries were still exposed.
+  - With Dimmer, 78 salaries were exposed where pay changed and changed back.
+  - Dimmer's model of payrollParts no longer matches Gloam for run sizes 9, 10, 11, 12, 13, 14, 15, 16, 17, 18. Update dimmer-core.
+  - Raspel and the exact oracle disagree on 366 runs (first: s2-r2).
+exit 1

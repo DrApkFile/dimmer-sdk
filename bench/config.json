@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "frozen": "2026-12-21, before the first run",
+  "seeds": [1, 2, 3, 4, 5],
+  "usersPerSeed": 1000,
+  "pinned": [0.01, 0.1],
+  "payroll": {
+    "employees": [3, 30],
+    "salary": { "median": 3000, "sigma": 0.6 },
+    "runs": 12,
+    "hireRatePerMonth": 0.1,
+    "leaveRatePerMonth": 0.1,
+    "raiseRatePerEmployeeMonth": 0.03,
+    "readers": { "accountant": "every run", "taxOffice": "every third run" },
+    "group": "accountant and tax office pool what they get",
+    "w2": { "refuseCountDifferingByOne": true, "minPayments": 3 },
+    "w3": { "combinationsPerDecision": 2000, "maxRows": 3 }
+  },
+  "multiNote": {
+    "notes": [1, 5],
+    "deposit": { "median": 500, "sigma": 1.0 },
+    "neverSplitShare": 0.6,
+    "paymentTimesLargestNote": [1.5, 4],
+    "maxParts": 5,
+    "w2": "equal parts from the fewest largest notes that each cover a part"
+  },
+  "agentCaps": {
+    "cap": [10, 1000],
+    "quotes": 40,
+    "dimmer": { "minCap": 10, "maxCap": 1000, "floor": 25, "unit": 1 },
+    "w2": { "payAtMostFractionOfCap": 0.5, "quotesPerServerPerDay": 10, "days": 4 }
+  },
+  "funds": {
+    "balance": { "median": 20000, "sigma": 1.0 },
+    "readers": 2,
+    "asksPerReader": 20,
+    "publicMaxBalance": 10000000,
+    "dimmer": { "floor": 5000, "unit": 1 },
+    "w2": { "maxProofsPerReader": 3, "roundDownTo": 1000 }
+  }
+}

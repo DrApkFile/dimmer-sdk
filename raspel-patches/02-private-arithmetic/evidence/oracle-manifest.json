@@ -1,0 +1,117 @@
+{
+ "what": "raspelc prove vs exhaustive enumeration, random policies and programs with + - *k /k min max",
+ "harness": "raspel-patches/02-private-arithmetic/harness/arith_oracle.py",
+ "raspel_branch": "feat/private-arithmetic",
+ "raspel_commit": "1b0c236",
+ "z3": "5.5.0",
+ "date": "2026-12-21",
+ "runs": [
+  {
+   "log": "shard-1000.log",
+   "mode": "i64",
+   "seeds": [
+    1000,
+    2499
+   ],
+   "accept_and_oracle_ok": 371,
+   "reject_and_oracle_violation": 1035,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 94,
+   "errors_empty_domain": 89,
+   "errors_inconclusive_text": 5,
+   "sha256": "1c0fd43e180582782e5ecf849ebc4099636e7b75671448d45b3cce52f1f971e7"
+  },
+  {
+   "log": "shard-3000.log",
+   "mode": "i64",
+   "seeds": [
+    3000,
+    4499
+   ],
+   "accept_and_oracle_ok": 368,
+   "reject_and_oracle_violation": 1052,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 80,
+   "errors_empty_domain": 78,
+   "errors_inconclusive_text": 2,
+   "sha256": "b306c887469ceea3738e6509d0adbf477b734aae7fa9e84ee4f0602bbd95ffc1"
+  },
+  {
+   "log": "shard-5000.log",
+   "mode": "i64",
+   "seeds": [
+    5000,
+    6499
+   ],
+   "accept_and_oracle_ok": 359,
+   "reject_and_oracle_violation": 1044,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 97,
+   "errors_empty_domain": 97,
+   "errors_inconclusive_text": 0,
+   "sha256": "55717743497d4c77cb50f35607d644314bcffddf3d96006f98c3594fcf1ada7e"
+  },
+  {
+   "log": "shard-math-1000.log",
+   "mode": "math-int",
+   "seeds": [
+    1000,
+    2499
+   ],
+   "accept_and_oracle_ok": 371,
+   "reject_and_oracle_violation": 1036,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 93,
+   "errors_empty_domain": 89,
+   "errors_inconclusive_text": 4,
+   "sha256": "81bfcc549c0e75c363b7285af047f1adfadd220411eca8314c44e49835a485e9"
+  },
+  {
+   "log": "final-i64-10000.log",
+   "mode": "i64",
+   "seeds": [
+    10000,
+    11999
+   ],
+   "raspel_commit": "7bf8bdc",
+   "accept_and_oracle_ok": 498,
+   "reject_and_oracle_violation": 1398,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 104,
+   "errors_empty_domain": 104,
+   "errors_inconclusive_timeout": 0,
+   "sha256": "bbc6b8b83f24399eb58a042c097123b0ca7fc652bdf820ebd32809dbd6d78544"
+  },
+  {
+   "log": "final-math-20000.log",
+   "mode": "math",
+   "seeds": [
+    20000,
+    20999
+   ],
+   "raspel_commit": "7bf8bdc",
+   "accept_and_oracle_ok": 224,
+   "reject_and_oracle_violation": 717,
+   "accept_but_oracle_violation": 0,
+   "reject_but_oracle_ok": 0,
+   "errors": 59,
+   "errors_empty_domain": 58,
+   "errors_inconclusive_timeout": 1,
+   "sha256": "9110e1e2f1a0afdd50900eff0db7ad4a09a55aaeaeefdbfa716e49ee56315b64"
+  }
+ ],
+ "totals": {
+  "accept_and_oracle_ok": 2191,
+  "reject_and_oracle_violation": 6282,
+  "accept_but_oracle_violation": 0,
+  "reject_but_oracle_ok": 0,
+  "errors": 527,
+  "cases": 9000
+ },
+ "note": "The last two runs were made on the final branch head (7bf8bdc: arithmetic, linear path, box path). Errors are empty input domains (the generator wrote contradictory assumptions) or a fail-closed INCONCLUSIVE; none is a wrong verdict."
+}
