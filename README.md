@@ -20,7 +20,7 @@ Every finding here was shown to Gloam privately before it was written down, and 
 - **Raspel**, each crediting the reproducer: the Text verdict ([`04ce33b`](https://github.com/gloamlabs/raspel/commit/04ce33b)), private arithmetic ([`c7a848e`](https://github.com/gloamlabs/raspel/commit/c7a848e)), the Text strategy timeout ([`a0b9530`](https://github.com/gloamlabs/raspel/commit/a0b9530)), the finance workload ([`bce8d4b`](https://github.com/gloamlabs/raspel/commit/bce8d4b)), and a solver-free prover for nested sums ([`699e951`](https://github.com/gloamlabs/raspel/commit/699e951), [`6eaf6a3`](https://github.com/gloamlabs/raspel/commit/6eaf6a3)). The nested-sums prover credits Kene ([@DrApkFile](https://github.com/DrApkFile)) for the receipt example and [PR #23](https://github.com/gloamlabs/raspel/pull/23) in [`docs/nested-sums.md`](https://github.com/gloamlabs/raspel/blob/main/docs/nested-sums.md).
 - **Gloam**: the "I can't" leak is fixed on Gloam main in [`c91b302`](https://github.com/gloamlabs/gloam/commit/c91b302), which saves and reviews each minimum proof request across funds and receipts before answering. It is the maintainer's own design and uses no Dimmer code.
 
-Gloam reproduced the payroll and multi-note exposures (298 and 517) and is building its own private-arithmetic and solver-free versions. Dimmer stays as the independent reference and the head-to-head.
+Gloam reproduced the payroll and multi-note exposures (298 and 517). Dimmer stays as the independent reference and the head-to-head.
 
 ## What's here
 

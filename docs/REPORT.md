@@ -7,7 +7,7 @@ Gloam's proofs each hide what they promise to hide. Together, they don't always:
 Everything here was found and measured on synthetic data, on our own machines and testnets. Each finding was shown to Gloam privately first; this report is public at the maintainer's invitation (28 December), after the fixes recorded below.
 
 
-**Where this stands upstream (28 December 2026).** The maintainer has shipped his own fixes. In Raspel: the Text verdict (`04ce33b`), private arithmetic (`c7a848e`), the Text strategy timeout (`a0b9530`), the finance workload (`bce8d4b`), and a solver-free prover for nested sums (`699e951`, `6eaf6a3`), the last crediting Kene (@DrApkFile) for the receipt example and PR #23 in `docs/nested-sums.md`. In Gloam: the "I can't" leak is fixed on Gloam main in `c91b302`, saving and reviewing each minimum proof request across funds and receipts before answering, in the maintainer's own design with no Dimmer code. G1 and G2 (payroll and multi-note) the maintainer reproduced and is implementing in his own private-arithmetic and solver-free versions.
+**Where this stands upstream (28 December 2026).** The maintainer has shipped his own fixes. In Raspel: the Text verdict (`04ce33b`), private arithmetic (`c7a848e`), the Text strategy timeout (`a0b9530`), the finance workload (`bce8d4b`), and a solver-free prover for nested sums (`699e951`, `6eaf6a3`), the last crediting Kene (@DrApkFile) for the receipt example and PR #23 in `docs/nested-sums.md`. In Gloam: the "I can't" leak is fixed on Gloam main in `c91b302`, saving and reviewing each minimum proof request across funds and receipts before answering, in the maintainer's own design with no Dimmer code.
 
 ## Scope and method
 
